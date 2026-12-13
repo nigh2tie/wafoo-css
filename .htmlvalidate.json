@@ -3,6 +3,8 @@
   "rules": {
     "no-inline-style": "off",
     "require-sri": "off",
-    "no-trailing-whitespace": "off"
+    "no-trailing-whitespace": "off",
+    "doctype-style": "off",
+    "void-style": "off"
   }
 }

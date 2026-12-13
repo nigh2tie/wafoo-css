@@ -2,10 +2,21 @@
   "name": "wafoo-vue-helpers",
   "version": "0.1.0",
   "description": "Vue helpers for Wafoo CSS",
+  "type": "module",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
+  "sideEffects": false,
   "keywords": [
     "wafoo",
     "css",
@@ -15,6 +26,6 @@
   "author": "Q_Q",
   "license": "MIT",
   "peerDependencies": {
-    "vue": ">=3.0.0"
+    "vue": ">=3.3.0"
   }
 }

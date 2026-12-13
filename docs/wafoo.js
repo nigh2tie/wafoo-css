@@ -6,8 +6,7 @@
 //          WFUI.offcanvas, WFUI.calendar, WFUI.schedule, WFUI.sortableTable,
 //          WFUI.dataTable, WFUI.autocomplete, WFUI.snackbar
 //
-// NOTE: This is the CORE library. Runtime patches are in src/js/wafoo.js
-// Build process (scripts/build.sh) combines: wafoo-core.js + wafoo.js → dist/wafoo.js
+// Build: scripts/build.sh が dist/wafoo.js と dist/wafoo.min.js を出力する
 // ============================================================================
 (() => {
   const on = (el, evt, handler, opts) => {
@@ -1515,89 +1514,50 @@
     }
   };
 
+  // 自動初期化の対象（セレクタ → コンポーネント種別）
+  const AUTO_INIT = [
+    ["[data-wf-tooltip]", "tooltip"],
+    ["[data-wf-popover]", "popover"],
+    [".wf-dropdown", "dropdown"],
+    ["[data-wf-modal]", "modal"],
+    ["[data-wf-offcanvas]", "offcanvas"],
+    ["[data-wf-tabs]", "tabs"],
+    [".wf-tabs", "tabs"],
+    [".wf-table", "sortable-table"],
+    ["[data-wf-codeblock]", "codeblock"],
+    ["[data-wf-schedule], .wf-schedule", "schedule"],
+    ["[data-wf-calendar], .wf-calendar", "calendar"]
+  ];
+
+  // root 自身も対象に含める（動的に追加された要素そのものがコンポーネントの場合）
+  const queryWithSelf = (root, selector) => {
+    const found = Array.from(root.querySelectorAll(selector));
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) found.unshift(root);
+    return found;
+  };
+
   const initAllComponents = (root = document) => {
-    // Tooltip: data-wf-tooltip="tooltip-id"
-    root.querySelectorAll("[data-wf-tooltip]").forEach(el => {
-      initComponent(el, "tooltip");
-    });
-
-    // Popover: data-wf-popover="popover-id"
-    root.querySelectorAll("[data-wf-popover]").forEach(el => {
-      initComponent(el, "popover");
-    });
-
-    // Dropdown: auto-detect .wf-dropdown
-    root.querySelectorAll(".wf-dropdown").forEach(el => {
-      initComponent(el, "dropdown");
-    });
-
-    // Modal: data-wf-modal="overlay-id"
-    root.querySelectorAll("[data-wf-modal]").forEach(el => {
-      initComponent(el, "modal");
-    });
-
-    // Offcanvas: data-wf-offcanvas="panel-id"
-    root.querySelectorAll("[data-wf-offcanvas]").forEach(el => {
-      initComponent(el, "offcanvas");
-    });
-
-    // Tabs: [data-wf-tabs] or .wf-tabs
-    root.querySelectorAll("[data-wf-tabs]").forEach(el => {
-      initComponent(el, "tabs");
-    });
-    root.querySelectorAll(".wf-tabs").forEach(el => {
-      initComponent(el, "tabs");
-    });
-
-    // Sortable tables: .wf-table with .wf-sort
-    root.querySelectorAll(".wf-table").forEach(el => {
-      initComponent(el, "sortable-table");
-    });
-
-    // Code blocks: [data-wf-codeblock]
-    root.querySelectorAll("[data-wf-codeblock]").forEach(el => {
-      initComponent(el, "codeblock");
-    });
-
-    // Schedule: [data-wf-schedule] or .wf-schedule
-    root.querySelectorAll("[data-wf-schedule], .wf-schedule").forEach(el => {
-      initComponent(el, "schedule");
-    });
-
-    // Calendar: [data-wf-calendar] or .wf-calendar
-    root.querySelectorAll("[data-wf-calendar], .wf-calendar").forEach(el => {
-      initComponent(el, "calendar");
+    AUTO_INIT.forEach(([selector, type]) => {
+      queryWithSelf(root, selector).forEach(el => initComponent(el, type));
     });
   };
 
-  // Initialize on DOMContentLoaded
-  document.addEventListener("DOMContentLoaded", () => {
+  const start = () => {
     initAllComponents(document);
 
-    // Setup MutationObserver for dynamic content
+    // 後から追加された要素も初期化する
     const observer = new MutationObserver(mutations => {
       mutations.forEach(mutation => {
-        // Check added nodes
         mutation.addedNodes.forEach(node => {
-          if (node.nodeType === Node.ELEMENT_NODE) {
-            // Initialize components in the added node
-            initAllComponents(node);
-          }
+          if (node.nodeType === Node.ELEMENT_NODE) initAllComponents(node);
         });
       });
     });
-
-    // Start observing
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
+    observer.observe(document.body, { childList: true, subtree: true });
 
     // Expose observer for debugging
-    if (window.WFUI) {
-      window.WFUI._observer = observer;
-    }
-  });
+    window.WFUI._observer = observer;
+  };
 
   const codeblock = pre => {
     if (!pre) return;
@@ -2272,7 +2232,7 @@
 
     // Utility methods
     init: initAllComponents, // Manually initialize components in a given root
-    version: "1.0.0",
+    version: "2.0.0", // ビルド時に package.json の version に置き換える
 
     // Debug utilities
     debug: {
@@ -2330,6 +2290,11 @@
       }
     }
   };
+
+  // スクリプトが DOMContentLoaded の後に読み込まれた場合（async・動的読み込み）もすぐ初期化する
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
 })();
-// This file is intentionally left empty as its contents have been merged into src/js/wafoo-core.js
-// It is preserved for potential future runtime patches.

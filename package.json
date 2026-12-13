@@ -44,9 +44,8 @@
     "guides/reference.md"
   ],
   "scripts": {
-    "build": "bash scripts/build.sh",
-    "build:css": "postcss dist/wafoo.css -o dist/wafoo.min.css",
-    "build:full": "bash scripts/build.sh && gzip -c dist/wafoo.min.css | wc -c",
+    "build": "node scripts/build.js",
+    "prepack": "npm run build",
     "generate:utils": "node scripts/generate-utilities.js",
     "size": "gzip -c dist/wafoo.min.css | wc -c",
     "size:core": "gzip -c dist/wafoo-core.min.css | wc -c",
@@ -54,11 +53,11 @@
     "check-size": "node scripts/check-size.js",
     "check:contrast": "node scripts/check-contrast.js",
     "tokens": "node scripts/generate-tokens-json.js && node scripts/validate-tokens.js",
-    "format": "prettier --write \"{src,docs,examples,devserver,scripts}/**/*.{css,html,js,md}\"",
-    "format:check": "prettier -c \"{src,docs,examples,devserver,scripts}/**/*.{css,html,js,md}\"",
+    "format": "prettier --write \"{src,docs,scripts}/**/*.{css,html,js,md}\"",
+    "format:check": "prettier -c \"{src,docs,scripts}/**/*.{css,html,js,md}\"",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
-    "lint:html": "html-validate \"docs/**/*.html\" \"examples/**/*.html\"",
+    "lint:html": "html-validate \"docs/**/*.html\"",
     "lint": "npm run lint:css && npm run check:contrast",
     "test": "playwright test",
     "test:e2e": "playwright test tests/e2e",
@@ -69,18 +68,18 @@
     "test:debug": "playwright test --debug"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.11.0",
-    "@playwright/test": "~1.58.0",
-    "autoprefixer": "^10.4.21",
-    "cssnano": "^7.1.2",
-    "html-validate": "^8.24.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "~1.66.0",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.1.1",
+    "html-validate": "^11.29.0",
     "http-server": "^14.1.1",
-    "postcss": "^8.5.6",
-    "postcss-cli": "^11.0.1",
-    "prettier": "^3.6.2",
-    "stylelint": "^15.11.0",
-    "stylelint-config-standard": "^34.0.0",
-    "terser": "^5.44.1"
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "prettier": "^3.10.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "terser": "^5.51.4"
   },
   "browserslist": [
     "last 2 Chrome versions",
@@ -120,12 +119,10 @@
       "old/**",
       "**/node_modules/**",
       "src/utilities-core.css",
-      "src/utilities.css",
       "src/utilities-extras.css"
     ],
     "rules": {
       "no-descending-specificity": null,
-      "declaration-block-single-line-max-declarations": null,
       "property-no-vendor-prefix": null,
       "value-keyword-case": [
         "lower",
@@ -139,6 +136,7 @@
       "custom-property-pattern": null,
       "color-hex-length": null,
       "color-function-notation": null,
+      "color-function-alias-notation": null,
       "alpha-value-notation": null,
       "custom-property-empty-line-before": null,
       "declaration-empty-line-before": null,

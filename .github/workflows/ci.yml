@@ -1,10 +1,13 @@
 name: CI
 
 on:
-  push:
-    branches: [ main ]
   pull_request:
     branches: [ main ]
+  # main への push では release.yml から呼び出される（テストに通ったときだけ公開するため）
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -23,10 +26,13 @@ jobs:
       run: npm ci
 
     - name: Lint
-      run: npm run lint --if-present
+      run: npm run lint
 
     - name: Build
       run: npm run build
+
+    - name: Check build output is committed
+      run: git diff --exit-code -- dist docs src
 
     - name: Check Bundle Size
       run: npm run check-size

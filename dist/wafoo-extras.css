@@ -1,5 +1,178 @@
 @layer tokens, base, components, utilities;
 /*!
+ * @component Stamp
+ * @description Stamp component.
+ * @selector .wf-stamp
+ * @variants 
+ * @variables --wf-stamp-py, --wf-stamp-px, --wf-stamp-weight, --wf-stamp-color, --wf-surface-base
+ */
+@layer components {
+  /* Stamp (判子) */
+  .wf-stamp {
+    display: inline-block;
+    padding: var(--wf-stamp-py) var(--wf-stamp-px);
+    border: var(--wf-stamp-weight) solid var(--wf-stamp-color);
+    color: var(--wf-stamp-color);
+    background: var(--wf-surface-base);
+    border-radius: var(--wf-radius-full);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .wf-stamp:hover {
+    filter: saturate(1.1);
+  }
+}
+/*!
+ * @component Header
+ * @description Header component.
+ * @selector .wf-header
+ * @variants .wf-header--no-stripe, .wf-header-noren
+ * @variables --wf-header-bg, --wf-header-fg, --wf-color-accent, --wf-surface-subtle
+ */
+@layer components {
+  /* Header - Default style with noren (暖簾) design */
+  /* 墨色グラデーション + ストライプ装飾がデフォルト。墨色はモードによらず固定なので、文字色も固定の --wf-header-fg を使う */
+  /* .wf-header-noren は後方互換のためのエイリアス */
+  .wf-header,
+  .wf-header-noren {
+    background: linear-gradient(
+      180deg,
+      var(--wf-header-bg) 0%,
+      color-mix(in srgb, var(--wf-header-bg) 95%, transparent) 100%
+    );
+    color: var(--wf-header-fg);
+    padding: 2rem 0;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  .wf-header h1,
+  .wf-header h2,
+  .wf-header-noren h1,
+  .wf-header-noren h2 {
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+  }
+
+  /* Theme color stripe (テーマカラーストライプ) - デフォルトで全ヘッダーに適用 */
+  .wf-header::after,
+  .wf-header-noren::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--wf-primary-bg),
+      var(--wf-primary-bg) 10px,
+      var(--wf-header-fg) 10px,
+      var(--wf-header-fg) 20px,
+      var(--wf-primary-bg) 20px,
+      var(--wf-primary-bg) 30px
+    );
+  }
+
+  /* Modifier: ストライプなしヘッダー */
+  .wf-header--no-stripe::after {
+    display: none;
+  }
+}
+/*!
+ * @component Steps
+ * @description Steps component.
+ * @selector .wf-steps
+ * @variants .wf-step
+ * @variables --wf-space-4, --wf-space-2, --wf-color-muted, --wf-step-bullet-size, --wf-radius-full
+ */
+@layer components {
+  /* Steps */
+  .wf-steps {
+    display: flex;
+    align-items: center;
+    gap: var(--wf-space-4);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .wf-step {
+    display: flex;
+    align-items: center;
+    gap: var(--wf-space-2);
+    color: var(--wf-color-muted);
+  }
+  .wf-step__bullet {
+    width: var(--wf-step-bullet-size);
+    height: var(--wf-step-bullet-size);
+    border-radius: var(--wf-radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--wf-color-border-strong);
+    background: var(--wf-surface-base);
+    color: var(--wf-color-muted);
+    font-size: var(--wf-step-bullet-font);
+    font-weight: 700;
+  }
+
+  /* Kanji numbers support (漢数字) */
+  /* Use data-kanji attribute: <span class="wf-step__bullet" data-kanji="壱">1</span> */
+  .wf-step__bullet[data-kanji] {
+    font-size: 0;
+  }
+
+  .wf-step__bullet[data-kanji]::before {
+    content: attr(data-kanji);
+    font-size: var(--wf-step-bullet-font);
+  }
+  .wf-step.is-current .wf-step__bullet {
+    border-color: var(--wf-color-accent);
+    color: var(--wf-color-accent);
+  }
+  .wf-step.is-done .wf-step__bullet {
+    background: var(--wf-color-accent);
+    color: var(--wf-color-accent-fg);
+    border-color: var(--wf-color-accent);
+  }
+  .wf-step::after {
+    content: "";
+    width: var(--wf-step-line-width);
+    height: var(--wf-step-line-height);
+    background: var(--wf-color-border-strong);
+    display: inline-block;
+  }
+  .wf-step:last-child::after {
+    display: none;
+  }
+  .wf-step.is-done::after {
+    background: var(--wf-color-accent);
+  }
+  .wf-step.is-current::after {
+    background: var(--wf-color-border-strong);
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 600px) {
+    .wf-steps {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--wf-space-3);
+    }
+
+    .wf-step {
+      width: 100%;
+    }
+
+    .wf-step::after {
+      display: none;
+    }
+  }
+}
+/*!
  * @component Modal
  * @description Modal component.
  * @selector .wf-modal-overlay
@@ -401,68 +574,56 @@
   }
 }
 /*!
- * @component Offcanvas
- * @description Offcanvas component.
- * @selector .wf-offcanvas-overlay
- * @variants .wf-offcanvas, .wf-offcanvas-start, .wf-offcanvas-end, .wf-offcanvas-top, .wf-offcanvas-bottom
- * @variables --wf-surface-base, --wf-color-text, --wf-color-border, --wf-space-2, --wf-space-3
+ * @component Pagination
+ * @description Pagination component.
+ * @selector .wf-pagination
+ * @variants .wf-page-link
+ * @variables --wf-space-2, --wf-color-border, --wf-radius-md, --wf-color-text, --wf-surface-muted
  */
 @layer components {
-  /* Offcanvas */
-  .wf-offcanvas-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    display: none;
-  }
-  .wf-offcanvas-overlay.is-open {
-    display: block;
-  }
-  .wf-offcanvas {
-    position: fixed;
-    background: var(--wf-surface-base);
-    color: var(--wf-color-text);
-    border: 1px solid var(--wf-color-border);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-    display: none;
-  }
-  .wf-offcanvas.is-open {
-    display: block;
-  }
-  .wf-offcanvas-start {
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: min(92vw, 320px);
-  }
-  .wf-offcanvas-end {
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: min(92vw, 320px);
-  }
-  .wf-offcanvas-top {
-    left: 0;
-    right: 0;
-    top: 0;
-    height: min(60vh, 420px);
-  }
-  .wf-offcanvas-bottom {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: min(60vh, 420px);
-  }
-  .wf-offcanvas__header {
+  /* Pagination */
+  .wf-pagination {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--wf-space-2);
-    padding: var(--wf-space-3) var(--wf-space-4);
-    border-bottom: 1px solid var(--wf-color-border);
+    flex-wrap: wrap; /* 折り返し対応 */
+    justify-content: center; /* 中央揃え */
   }
-  .wf-offcanvas__body {
-    padding: var(--wf-space-4);
+  .wf-page-link {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--wf-color-border);
+    border-radius: var(--wf-radius-md);
+    color: var(--wf-color-text);
+    text-decoration: none;
+  }
+  .wf-page-link:hover,
+  .wf-page-link:focus-visible {
+    background: var(--wf-surface-muted);
+  }
+  .wf-page-link.is-active {
+    background: var(--wf-primary-bg);
+    color: var(--wf-primary-fg);
+    /* 淡いテーマ色の塗りでも選択状態が分かるよう、枠線は文字用のアクセント色にする */
+    border-color: var(--wf-color-accent);
+    font-weight: 700;
+  }
+  .wf-page-link.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* モバイル対応 */
+  @media (max-width: 600px) {
+    .wf-pagination {
+      gap: var(--wf-space-1); /* モバイルでギャップを縮小 */
+    }
+
+    .wf-page-link {
+      padding: var(--wf-space-2) var(--wf-space-2);
+      min-width: 36px; /* タップターゲット確保 */
+      text-align: center;
+    }
   }
 }
 /*!
@@ -597,6 +758,639 @@
   }
   .wf-accordion__panel {
     padding: var(--wf-space-4);
+  }
+}
+/*!
+ * @component Offcanvas
+ * @description Offcanvas component.
+ * @selector .wf-offcanvas-overlay
+ * @variants .wf-offcanvas, .wf-offcanvas-start, .wf-offcanvas-end, .wf-offcanvas-top, .wf-offcanvas-bottom
+ * @variables --wf-surface-base, --wf-color-text, --wf-color-border, --wf-space-2, --wf-space-3
+ */
+@layer components {
+  /* Offcanvas */
+  .wf-offcanvas-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+  }
+  .wf-offcanvas-overlay.is-open {
+    display: block;
+  }
+  .wf-offcanvas {
+    position: fixed;
+    background: var(--wf-surface-base);
+    color: var(--wf-color-text);
+    border: 1px solid var(--wf-color-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    display: none;
+  }
+  .wf-offcanvas.is-open {
+    display: block;
+  }
+  .wf-offcanvas-start {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(92vw, 320px);
+  }
+  .wf-offcanvas-end {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(92vw, 320px);
+  }
+  .wf-offcanvas-top {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: min(60vh, 420px);
+  }
+  .wf-offcanvas-bottom {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: min(60vh, 420px);
+  }
+  .wf-offcanvas__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wf-space-2);
+    padding: var(--wf-space-3) var(--wf-space-4);
+    border-bottom: 1px solid var(--wf-color-border);
+  }
+  .wf-offcanvas__body {
+    padding: var(--wf-space-4);
+  }
+}
+/*!
+ * @component Progress
+ * @description Progress component.
+ * @selector .wf-progress
+ * @variants .wf-progress-sm, .wf-progress-lg, .wf-progress-success, .wf-progress-warning, .wf-progress-danger
+ * @variables --wf-surface-muted, --wf-color-border, --wf-radius-md, --wf-color-accent, --wf-success
+ */
+@layer components {
+  /* Progress */
+  .wf-progress {
+    width: 100%;
+    background: var(--wf-surface-muted);
+    border: 1px solid var(--wf-color-border);
+    border-radius: var(--wf-radius-md);
+    overflow: hidden;
+    height: 12px;
+  }
+  .wf-progress__bar {
+    height: 100%;
+    background: var(--wf-color-accent);
+    width: 0;
+    transition: width 0.2s ease;
+  }
+  .wf-progress-sm {
+    height: 8px;
+  }
+  .wf-progress-lg {
+    height: 16px;
+  }
+  .wf-progress-success .wf-progress__bar {
+    background: var(--wf-success-text);
+  }
+  .wf-progress-warning .wf-progress__bar {
+    background: var(--wf-warning-text);
+  }
+  .wf-progress-danger .wf-progress__bar {
+    background: var(--wf-danger-text);
+  }
+}
+/*!
+ * @component Spinner
+ * @description Spinner component.
+ * @selector .wf-spinner
+ * @variants .wf-spinner-sm, .wf-spinner-success, .wf-spinner-warning, .wf-spinner-danger, .wf-spinner-lg
+ * @variables --wf-color-border, --wf-color-accent, --wf-success, --wf-warning, --wf-danger
+ */
+@layer components {
+  /* Spinner */
+  .wf-spinner {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    /* トラックは文字色を薄めた色（装飾用の枠線色は背景とほぼ同色で見えないため）。インジケーターはアクセント色 */
+    border: 2px solid color-mix(in srgb, var(--wf-color-text) 18%, transparent);
+    border-top-color: var(--wf-color-accent);
+    animation-name: wf-spin;
+    animation-duration: calc(var(--wf-enable-motion, 1) * 0.8s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    display: inline-block;
+  }
+  .wf-spinner-sm {
+    width: 16px;
+    height: 16px;
+  }
+  /* Status variants */
+  .wf-spinner-success {
+    border-top-color: var(--wf-success-text);
+  }
+  .wf-spinner-warning {
+    border-top-color: var(--wf-warning-text);
+  }
+  .wf-spinner-danger {
+    border-top-color: var(--wf-danger-text);
+  }
+  .wf-spinner-lg {
+    width: 28px;
+    height: 28px;
+  }
+  @keyframes wf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wf-spinner {
+      animation: none;
+    }
+  }
+}
+/*!
+ * @component List Group
+ * @description List Group component.
+ * @selector .wf-list-group
+ * @variants .wf-list-item, .wf-meta, .wf-icon
+ * @variables --wf-color-border, --wf-radius-md, --wf-surface-base, --wf-space-3, --wf-space-4
+ */
+@layer components {
+  /* List Group */
+  .wf-list-group {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--wf-color-border);
+    border-radius: var(--wf-radius-md);
+    background: var(--wf-surface-base);
+    overflow: hidden;
+  }
+  .wf-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--wf-space-3);
+    padding: var(--wf-space-3) var(--wf-space-4);
+    border-bottom: 1px solid var(--wf-color-border);
+    color: var(--wf-color-text);
+    text-decoration: none;
+    width: 100%;
+    background: transparent;
+  }
+  .wf-list-item:last-child {
+    border-bottom: 0;
+  }
+  .wf-list-item:hover,
+  .wf-list-item:focus-visible {
+    background: var(--wf-surface-muted);
+  }
+  .wf-list-item.is-active {
+    background: var(--wf-surface-subtle);
+    color: var(--wf-color-accent);
+  }
+  .wf-list-item .wf-meta {
+    margin-left: auto;
+    color: var(--wf-color-muted);
+    font-size: var(--wf-font-sm);
+  }
+
+  /* Ensure buttons look like list items */
+  button.wf-list-item {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  a.wf-list-item {
+    display: flex;
+  }
+
+  /* Disabled state */
+  .wf-list-item.is-disabled,
+  .wf-list-item[aria-disabled="true"],
+  .wf-list-item:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Optional icon size inside items */
+  .wf-list-item .wf-icon {
+    width: var(--wf-icon-md);
+    height: var(--wf-icon-md);
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+}
+/*!
+ * @component Toast
+ * @description Toast component.
+ * @selector .wf-toast
+ * @variants .wf-toast--success, .wf-toast--warning, .wf-toast--danger, .wf-toast-container, .wf-toast-container--top-right
+ * @variables --wf-space-3, --wf-space-4, --wf-surface-base, --wf-color-border, --wf-color-accent
+ */
+@layer components {
+  /* Toast - Lightweight notification component */
+  .wf-toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--wf-space-3);
+    padding: var(--wf-space-3) var(--wf-space-4);
+    background: var(--wf-surface-base);
+    border: 1px solid var(--wf-color-border);
+    border-left: 3px solid var(--wf-color-accent);
+    border-radius: var(--wf-radius-md);
+    box-shadow: var(--wf-shadow-md);
+    min-width: 280px;
+    max-width: 480px;
+  }
+
+  .wf-toast__content {
+    flex: 1;
+    font-size: var(--wf-font-sm);
+    line-height: var(--wf-leading-normal);
+    color: var(--wf-color-text);
+  }
+
+  .wf-toast__title {
+    font-weight: 700;
+    margin-bottom: var(--wf-space-1);
+    color: var(--wf-color-text);
+  }
+
+  .wf-toast__close {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--wf-color-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--wf-radius-sm);
+    transition: color var(--wf-duration-fast) var(--wf-ease-out);
+  }
+
+  .wf-toast__close:hover {
+    color: var(--wf-color-text);
+    background: var(--wf-surface-muted);
+  }
+
+  .wf-toast__close:focus-visible {
+    outline: 2px solid var(--wf-focus);
+    outline-offset: 2px;
+  }
+
+  /* Toast variants */
+  .wf-toast--success {
+    border-left-color: var(--wf-success-text);
+    background: var(--wf-surface-base);
+  }
+
+  .wf-toast--success .wf-toast__title {
+    color: var(--wf-success-text);
+  }
+
+  .wf-toast--warning {
+    border-left-color: var(--wf-warning-text);
+    background: var(--wf-surface-base);
+  }
+
+  .wf-toast--warning .wf-toast__title {
+    color: var(--wf-warning-text);
+  }
+
+  .wf-toast--danger {
+    border-left-color: var(--wf-danger-text);
+    background: var(--wf-surface-base);
+  }
+
+  .wf-toast--danger .wf-toast__title {
+    color: var(--wf-danger-text);
+  }
+
+  /* Toast container (for positioning multiple toasts) */
+  .wf-toast-container {
+    position: fixed;
+    z-index: var(--wf-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--wf-space-3);
+    padding: var(--wf-space-4);
+    pointer-events: none;
+  }
+
+  .wf-toast-container .wf-toast {
+    pointer-events: auto;
+    animation-name: wf-toast-in;
+    animation-duration: calc(var(--wf-enable-motion, 1) * var(--wf-duration-base));
+    animation-timing-function: var(--wf-ease-out);
+  }
+
+  /* Container positions */
+  .wf-toast-container--top-right {
+    top: 0;
+    right: 0;
+  }
+
+  .wf-toast-container--top-left {
+    top: 0;
+    left: 0;
+  }
+
+  .wf-toast-container--bottom-right {
+    bottom: 0;
+    right: 0;
+  }
+
+  .wf-toast-container--bottom-left {
+    bottom: 0;
+    left: 0;
+  }
+
+  .wf-toast-container--top-center {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .wf-toast-container--bottom-center {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Animations */
+  @keyframes wf-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .wf-toast.is-removing {
+    animation-name: wf-toast-out;
+    animation-duration: calc(var(--wf-enable-motion, 1) * var(--wf-duration-base));
+    animation-timing-function: var(--wf-ease-in);
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes wf-toast-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.95);
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .wf-toast-container .wf-toast {
+      animation: none;
+    }
+
+    .wf-toast.is-removing {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 600px) {
+    .wf-toast {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .wf-toast-container {
+      left: var(--wf-space-2);
+      right: var(--wf-space-2);
+      padding: var(--wf-space-2);
+    }
+
+    .wf-toast-container--top-center,
+    .wf-toast-container--bottom-center {
+      left: var(--wf-space-2);
+      right: var(--wf-space-2);
+      transform: none;
+    }
+  }
+}
+/*!
+ * @component Message
+ * @description Message component.
+ * @selector .wf-message
+ * @variants .wf-message-sent, .wf-message-system, .wf-icon, .wf-message-compact
+ * @variables --wf-space-3, --wf-space-4, --wf-color-border, --wf-color-muted, --wf-font-sm
+ */
+/**
+ * Chat/Message Component
+ * チャット風メッセージ表示コンポーネント
+ */
+
+@layer components {
+  /* Message Container */
+  .wf-message {
+    display: flex;
+    gap: var(--wf-space-3);
+    margin-bottom: var(--wf-space-4);
+    max-width: 100%;
+  }
+
+  /* Message Avatar */
+  .wf-message__avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--wf-color-accent-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wf-color-text);
+    font-weight: 600;
+    font-size: var(--wf-font-sm);
+  }
+
+  .wf-message__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Message Content */
+  .wf-message__content {
+    flex: 1;
+    min-width: 0;
+    max-width: 70%;
+  }
+
+  /* Message Header */
+  .wf-message__header {
+    display: flex;
+    align-items: center;
+    gap: var(--wf-space-2);
+    margin-bottom: var(--wf-space-1);
+  }
+
+  .wf-message__name {
+    font-weight: 600;
+    color: var(--wf-color-text);
+    font-size: var(--wf-font-sm);
+  }
+
+  .wf-message__time {
+    font-size: var(--wf-font-sm);
+    color: var(--wf-color-muted);
+  }
+
+  /* Message Bubble */
+  .wf-message__bubble {
+    background-color: var(--wf-surface-base);
+    border: 1px solid var(--wf-color-border);
+    border-radius: 12px;
+    padding: var(--wf-space-3);
+    overflow-wrap: break-word;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Message Body */
+  .wf-message__body {
+    color: var(--wf-color-text);
+    line-height: 1.5;
+    font-size: var(--wf-font-md);
+  }
+
+  /* Message Footer (for reactions, etc.) */
+  .wf-message__footer {
+    margin-top: var(--wf-space-2);
+    font-size: var(--wf-font-sm);
+    color: var(--wf-color-muted);
+  }
+
+  /* Sent Message (Right Aligned) */
+  .wf-message-sent {
+    flex-direction: row-reverse;
+  }
+
+  .wf-message-sent .wf-message__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .wf-message-sent .wf-message__header {
+    flex-direction: row-reverse;
+  }
+
+  .wf-message-sent .wf-message__bubble {
+    background-color: var(--wf-primary-bg);
+    border-color: var(--wf-primary-bg-hover);
+    color: var(--wf-primary-fg);
+  }
+
+  .wf-message-sent .wf-message__body {
+    color: var(--wf-primary-fg);
+  }
+
+  /* System Message (Centered) */
+  .wf-message-system {
+    justify-content: center;
+    margin: var(--wf-space-3) 0;
+  }
+
+  .wf-message-system .wf-message__avatar {
+    display: none;
+  }
+
+  .wf-message-system .wf-message__content {
+    max-width: none;
+    text-align: center;
+  }
+
+  .wf-message-system .wf-message__bubble {
+    background-color: var(--wf-surface-muted);
+    border-color: var(--wf-color-border);
+    display: inline-block;
+    font-size: var(--wf-font-sm);
+    color: var(--wf-color-muted);
+  }
+
+  /* Message Status Indicators */
+  .wf-message__status {
+    font-size: var(--wf-font-sm);
+    color: var(--wf-color-muted);
+    margin-top: var(--wf-space-1);
+  }
+
+  .wf-message__status .wf-icon {
+    font-size: 12px;
+  }
+
+  .wf-message.is-read .wf-message__status {
+    color: var(--wf-color-accent);
+  }
+
+  .wf-message.is-sending .wf-message__bubble {
+    opacity: 0.6;
+  }
+
+  /* Compact Variant (No Avatar) */
+  .wf-message-compact .wf-message__avatar {
+    display: none;
+  }
+
+  .wf-message-compact {
+    margin-bottom: var(--wf-space-2);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .wf-message__content {
+      max-width: 85%;
+    }
+
+    .wf-message__avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    .wf-message__bubble {
+      padding: var(--wf-space-2);
+    }
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .wf-message {
+      transition: none;
+    }
   }
 }
 /*!
@@ -1295,1030 +2089,6 @@
   }
 }
 /*!
- * @component Carousel
- * @description Carousel component.
- * @selector .wf-carousel
- * @variants .wf-carousel-thumbnails, .wf-carousel-multiple, .wf-carousel-fade, .wf-carousel-16-9, .wf-carousel-4-3
- * @variables --wf-surface-muted, --wf-duration-base, --wf-space-4, --wf-space-2, --wf-font-lg
- */
-/**
- * Image/Carousel Component
- * 画像スライダーコンポーネント
- */
-
-@layer components {
-  /* Carousel Container */
-  .wf-carousel {
-    position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    background-color: var(--wf-surface-muted);
-  }
-
-  /* Carousel Track */
-  .wf-carousel__track {
-    display: flex;
-    transition: transform var(--wf-duration-base) ease;
-  }
-
-  /* Carousel Item */
-  .wf-carousel__item {
-    flex: 0 0 100%;
-    width: 100%;
-    position: relative;
-  }
-
-  .wf-carousel__item img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-  }
-
-  /* Carousel Caption */
-  .wf-carousel__caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: var(--wf-space-4);
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
-    color: white;
-  }
-
-  .wf-carousel__caption h3 {
-    margin: 0 0 var(--wf-space-2) 0;
-    font-size: var(--wf-font-lg);
-  }
-
-  .wf-carousel__caption p {
-    margin: 0;
-    font-size: var(--wf-font-sm);
-    opacity: 0.9;
-  }
-
-  /* Navigation Buttons */
-  .wf-carousel__button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all var(--wf-duration-fast) ease;
-    z-index: 2;
-    color: #1f1f1f;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  .wf-carousel__button:hover {
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-
-  .wf-carousel__button:focus-visible {
-    /* 画像の上でも見えるよう白と墨の二重リングにする */
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px #1f1f1f;
-  }
-
-  .wf-carousel__button:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-  }
-
-  .wf-carousel__button-prev {
-    left: var(--wf-space-4);
-  }
-
-  .wf-carousel__button-next {
-    right: var(--wf-space-4);
-  }
-
-  /* Indicators (Dots) */
-  .wf-carousel__indicators {
-    position: absolute;
-    bottom: var(--wf-space-4);
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: var(--wf-space-2);
-    z-index: 2;
-  }
-
-  .wf-carousel__indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.5);
-    border: none;
-    cursor: pointer;
-    transition: all var(--wf-duration-fast) ease;
-    padding: 0;
-  }
-
-  .wf-carousel__indicator:hover {
-    background-color: rgba(255, 255, 255, 0.8);
-  }
-
-  .wf-carousel__indicator:focus-visible {
-    /* 画像の上でも見えるよう白と墨の二重リングにする */
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px #1f1f1f;
-  }
-
-  .wf-carousel__indicator.is-active {
-    width: 24px;
-    border-radius: 4px;
-    background-color: white;
-  }
-
-  /* Thumbnails Variant */
-  .wf-carousel-thumbnails {
-    display: flex;
-    flex-direction: column;
-    gap: var(--wf-space-3);
-  }
-
-  .wf-carousel-thumbnails .wf-carousel__main {
-    order: 1;
-  }
-
-  .wf-carousel-thumbnails .wf-carousel__thumbs {
-    order: 2;
-    display: flex;
-    gap: var(--wf-space-2);
-    overflow-x: auto;
-    padding: var(--wf-space-2) 0;
-  }
-
-  .wf-carousel__thumb {
-    flex: 0 0 80px;
-    height: 80px;
-    border-radius: 4px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: all var(--wf-duration-fast) ease;
-    opacity: 0.6;
-  }
-
-  .wf-carousel__thumb:hover {
-    opacity: 1;
-  }
-
-  .wf-carousel__thumb.is-active {
-    opacity: 1;
-    border-color: var(--wf-color-accent);
-  }
-
-  .wf-carousel__thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Autoplay Indicator（文字ではなく図形で描き、読み上げ・フォント差の影響を受けないようにする） */
-  .wf-carousel__button-play::before {
-    content: "";
-    box-sizing: border-box;
-  }
-  .wf-carousel.is-playing .wf-carousel__button-play::before {
-    /* 一時停止: 2 本の縦棒 */
-    width: 12px;
-    height: 14px;
-    border-left: 4px solid currentColor;
-    border-right: 4px solid currentColor;
-  }
-  .wf-carousel:not(.is-playing) .wf-carousel__button-play::before {
-    /* 再生: 右向きの三角形（見た目の重心を合わせるため少し右へ） */
-    width: 0;
-    height: 0;
-    margin-left: 3px;
-    border-left: 12px solid currentColor;
-    border-top: 7px solid transparent;
-    border-bottom: 7px solid transparent;
-  }
-
-  /* Multiple Items Variant */
-  .wf-carousel-multiple .wf-carousel__item {
-    flex: 0 0 33.333%;
-    padding: 0 var(--wf-space-2);
-  }
-
-  @media (max-width: 900px) {
-    .wf-carousel-multiple .wf-carousel__item {
-      flex: 0 0 50%;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .wf-carousel-multiple .wf-carousel__item {
-      flex: 0 0 100%;
-    }
-  }
-
-  /* Fade Transition Variant */
-  .wf-carousel-fade .wf-carousel__track {
-    position: relative;
-  }
-
-  .wf-carousel-fade .wf-carousel__item {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    transition: opacity var(--wf-duration-base) ease;
-    pointer-events: none;
-  }
-
-  .wf-carousel-fade .wf-carousel__item.is-active {
-    opacity: 1;
-    pointer-events: auto;
-    position: relative;
-  }
-
-  /* Aspect Ratio Control */
-  .wf-carousel-16-9 .wf-carousel__item img {
-    aspect-ratio: 16 / 9;
-  }
-
-  .wf-carousel-4-3 .wf-carousel__item img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .wf-carousel-square .wf-carousel__item img {
-    aspect-ratio: 1 / 1;
-  }
-
-  /* Responsive */
-  @media (max-width: 600px) {
-    .wf-carousel__button {
-      width: 36px;
-      height: 36px;
-    }
-
-    .wf-carousel__button-prev {
-      left: var(--wf-space-2);
-    }
-
-    .wf-carousel__button-next {
-      right: var(--wf-space-2);
-    }
-
-    .wf-carousel__caption {
-      padding: var(--wf-space-3);
-    }
-
-    .wf-carousel__caption h3 {
-      font-size: var(--wf-font-md);
-    }
-  }
-
-  /* Accessibility */
-  .wf-carousel__sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wf-carousel__track,
-    .wf-carousel__item,
-    .wf-carousel__button,
-    .wf-carousel__indicator,
-    .wf-carousel__thumb {
-      transition: none;
-    }
-  }
-}
-/*!
- * @component Steps
- * @description Steps component.
- * @selector .wf-steps
- * @variants .wf-step
- * @variables --wf-space-4, --wf-space-2, --wf-color-muted, --wf-step-bullet-size, --wf-radius-full
- */
-@layer components {
-  /* Steps */
-  .wf-steps {
-    display: flex;
-    align-items: center;
-    gap: var(--wf-space-4);
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-  .wf-step {
-    display: flex;
-    align-items: center;
-    gap: var(--wf-space-2);
-    color: var(--wf-color-muted);
-  }
-  .wf-step__bullet {
-    width: var(--wf-step-bullet-size);
-    height: var(--wf-step-bullet-size);
-    border-radius: var(--wf-radius-full);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--wf-color-border-strong);
-    background: var(--wf-surface-base);
-    color: var(--wf-color-muted);
-    font-size: var(--wf-step-bullet-font);
-    font-weight: 700;
-  }
-
-  /* Kanji numbers support (漢数字) */
-  /* Use data-kanji attribute: <span class="wf-step__bullet" data-kanji="壱">1</span> */
-  .wf-step__bullet[data-kanji] {
-    font-size: 0;
-  }
-
-  .wf-step__bullet[data-kanji]::before {
-    content: attr(data-kanji);
-    font-size: var(--wf-step-bullet-font);
-  }
-  .wf-step.is-current .wf-step__bullet {
-    border-color: var(--wf-color-accent);
-    color: var(--wf-color-accent);
-  }
-  .wf-step.is-done .wf-step__bullet {
-    background: var(--wf-color-accent);
-    color: var(--wf-color-accent-fg);
-    border-color: var(--wf-color-accent);
-  }
-  .wf-step::after {
-    content: "";
-    width: var(--wf-step-line-width);
-    height: var(--wf-step-line-height);
-    background: var(--wf-color-border-strong);
-    display: inline-block;
-  }
-  .wf-step:last-child::after {
-    display: none;
-  }
-  .wf-step.is-done::after {
-    background: var(--wf-color-accent);
-  }
-  .wf-step.is-current::after {
-    background: var(--wf-color-border-strong);
-  }
-
-  /* Mobile responsive */
-  @media (max-width: 600px) {
-    .wf-steps {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--wf-space-3);
-    }
-
-    .wf-step {
-      width: 100%;
-    }
-
-    .wf-step::after {
-      display: none;
-    }
-  }
-}
-/*!
- * @component Pagination
- * @description Pagination component.
- * @selector .wf-pagination
- * @variants .wf-page-link
- * @variables --wf-space-2, --wf-color-border, --wf-radius-md, --wf-color-text, --wf-surface-muted
- */
-@layer components {
-  /* Pagination */
-  .wf-pagination {
-    display: flex;
-    align-items: center;
-    gap: var(--wf-space-2);
-    flex-wrap: wrap; /* 折り返し対応 */
-    justify-content: center; /* 中央揃え */
-  }
-  .wf-page-link {
-    display: inline-block;
-    padding: 6px 10px;
-    border: 1px solid var(--wf-color-border);
-    border-radius: var(--wf-radius-md);
-    color: var(--wf-color-text);
-    text-decoration: none;
-  }
-  .wf-page-link:hover,
-  .wf-page-link:focus-visible {
-    background: var(--wf-surface-muted);
-  }
-  .wf-page-link.is-active {
-    background: var(--wf-primary-bg);
-    color: var(--wf-primary-fg);
-    /* 淡いテーマ色の塗りでも選択状態が分かるよう、枠線は文字用のアクセント色にする */
-    border-color: var(--wf-color-accent);
-    font-weight: 700;
-  }
-  .wf-page-link.is-disabled {
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  /* モバイル対応 */
-  @media (max-width: 600px) {
-    .wf-pagination {
-      gap: var(--wf-space-1); /* モバイルでギャップを縮小 */
-    }
-
-    .wf-page-link {
-      padding: var(--wf-space-2) var(--wf-space-2);
-      min-width: 36px; /* タップターゲット確保 */
-      text-align: center;
-    }
-  }
-}
-/*!
- * @component Progress
- * @description Progress component.
- * @selector .wf-progress
- * @variants .wf-progress-sm, .wf-progress-lg, .wf-progress-success, .wf-progress-warning, .wf-progress-danger
- * @variables --wf-surface-muted, --wf-color-border, --wf-radius-md, --wf-color-accent, --wf-success
- */
-@layer components {
-  /* Progress */
-  .wf-progress {
-    width: 100%;
-    background: var(--wf-surface-muted);
-    border: 1px solid var(--wf-color-border);
-    border-radius: var(--wf-radius-md);
-    overflow: hidden;
-    height: 12px;
-  }
-  .wf-progress__bar {
-    height: 100%;
-    background: var(--wf-color-accent);
-    width: 0;
-    transition: width 0.2s ease;
-  }
-  .wf-progress-sm {
-    height: 8px;
-  }
-  .wf-progress-lg {
-    height: 16px;
-  }
-  .wf-progress-success .wf-progress__bar {
-    background: var(--wf-success-text);
-  }
-  .wf-progress-warning .wf-progress__bar {
-    background: var(--wf-warning-text);
-  }
-  .wf-progress-danger .wf-progress__bar {
-    background: var(--wf-danger-text);
-  }
-}
-/*!
- * @component Spinner
- * @description Spinner component.
- * @selector .wf-spinner
- * @variants .wf-spinner-sm, .wf-spinner-success, .wf-spinner-warning, .wf-spinner-danger, .wf-spinner-lg
- * @variables --wf-color-border, --wf-color-accent, --wf-success, --wf-warning, --wf-danger
- */
-@layer components {
-  /* Spinner */
-  .wf-spinner {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    /* トラックは文字色を薄めた色（装飾用の枠線色は背景とほぼ同色で見えないため）。インジケーターはアクセント色 */
-    border: 2px solid color-mix(in srgb, var(--wf-color-text) 18%, transparent);
-    border-top-color: var(--wf-color-accent);
-    animation-name: wf-spin;
-    animation-duration: calc(var(--wf-enable-motion, 1) * 0.8s);
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    display: inline-block;
-  }
-  .wf-spinner-sm {
-    width: 16px;
-    height: 16px;
-  }
-  /* Status variants */
-  .wf-spinner-success {
-    border-top-color: var(--wf-success-text);
-  }
-  .wf-spinner-warning {
-    border-top-color: var(--wf-warning-text);
-  }
-  .wf-spinner-danger {
-    border-top-color: var(--wf-danger-text);
-  }
-  .wf-spinner-lg {
-    width: 28px;
-    height: 28px;
-  }
-  @keyframes wf-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .wf-spinner {
-      animation: none;
-    }
-  }
-}
-/*!
- * @component Toast
- * @description Toast component.
- * @selector .wf-toast
- * @variants .wf-toast--success, .wf-toast--warning, .wf-toast--danger, .wf-toast-container, .wf-toast-container--top-right
- * @variables --wf-space-3, --wf-space-4, --wf-surface-base, --wf-color-border, --wf-color-accent
- */
-@layer components {
-  /* Toast - Lightweight notification component */
-  .wf-toast {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: var(--wf-space-3);
-    padding: var(--wf-space-3) var(--wf-space-4);
-    background: var(--wf-surface-base);
-    border: 1px solid var(--wf-color-border);
-    border-left: 3px solid var(--wf-color-accent);
-    border-radius: var(--wf-radius-md);
-    box-shadow: var(--wf-shadow-md);
-    min-width: 280px;
-    max-width: 480px;
-  }
-
-  .wf-toast__content {
-    flex: 1;
-    font-size: var(--wf-font-sm);
-    line-height: var(--wf-leading-normal);
-    color: var(--wf-color-text);
-  }
-
-  .wf-toast__title {
-    font-weight: 700;
-    margin-bottom: var(--wf-space-1);
-    color: var(--wf-color-text);
-  }
-
-  .wf-toast__close {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    color: var(--wf-color-muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--wf-radius-sm);
-    transition: color var(--wf-duration-fast) var(--wf-ease-out);
-  }
-
-  .wf-toast__close:hover {
-    color: var(--wf-color-text);
-    background: var(--wf-surface-muted);
-  }
-
-  .wf-toast__close:focus-visible {
-    outline: 2px solid var(--wf-focus);
-    outline-offset: 2px;
-  }
-
-  /* Toast variants */
-  .wf-toast--success {
-    border-left-color: var(--wf-success-text);
-    background: var(--wf-surface-base);
-  }
-
-  .wf-toast--success .wf-toast__title {
-    color: var(--wf-success-text);
-  }
-
-  .wf-toast--warning {
-    border-left-color: var(--wf-warning-text);
-    background: var(--wf-surface-base);
-  }
-
-  .wf-toast--warning .wf-toast__title {
-    color: var(--wf-warning-text);
-  }
-
-  .wf-toast--danger {
-    border-left-color: var(--wf-danger-text);
-    background: var(--wf-surface-base);
-  }
-
-  .wf-toast--danger .wf-toast__title {
-    color: var(--wf-danger-text);
-  }
-
-  /* Toast container (for positioning multiple toasts) */
-  .wf-toast-container {
-    position: fixed;
-    z-index: var(--wf-z-toast);
-    display: flex;
-    flex-direction: column;
-    gap: var(--wf-space-3);
-    padding: var(--wf-space-4);
-    pointer-events: none;
-  }
-
-  .wf-toast-container .wf-toast {
-    pointer-events: auto;
-    animation-name: wf-toast-in;
-    animation-duration: calc(var(--wf-enable-motion, 1) * var(--wf-duration-base));
-    animation-timing-function: var(--wf-ease-out);
-  }
-
-  /* Container positions */
-  .wf-toast-container--top-right {
-    top: 0;
-    right: 0;
-  }
-
-  .wf-toast-container--top-left {
-    top: 0;
-    left: 0;
-  }
-
-  .wf-toast-container--bottom-right {
-    bottom: 0;
-    right: 0;
-  }
-
-  .wf-toast-container--bottom-left {
-    bottom: 0;
-    left: 0;
-  }
-
-  .wf-toast-container--top-center {
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .wf-toast-container--bottom-center {
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  /* Animations */
-  @keyframes wf-toast-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .wf-toast.is-removing {
-    animation-name: wf-toast-out;
-    animation-duration: calc(var(--wf-enable-motion, 1) * var(--wf-duration-base));
-    animation-timing-function: var(--wf-ease-in);
-    animation-fill-mode: forwards;
-  }
-
-  @keyframes wf-toast-out {
-    from {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    to {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.95);
-    }
-  }
-
-  /* Reduced motion support */
-  @media (prefers-reduced-motion: reduce) {
-    .wf-toast-container .wf-toast {
-      animation: none;
-    }
-
-    .wf-toast.is-removing {
-      animation: none;
-      opacity: 0;
-    }
-  }
-
-  /* Mobile responsive */
-  @media (max-width: 600px) {
-    .wf-toast {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .wf-toast-container {
-      left: var(--wf-space-2);
-      right: var(--wf-space-2);
-      padding: var(--wf-space-2);
-    }
-
-    .wf-toast-container--top-center,
-    .wf-toast-container--bottom-center {
-      left: var(--wf-space-2);
-      right: var(--wf-space-2);
-      transform: none;
-    }
-  }
-}
-/*!
- * @component Message
- * @description Message component.
- * @selector .wf-message
- * @variants .wf-message-sent, .wf-message-system, .wf-icon, .wf-message-compact
- * @variables --wf-space-3, --wf-space-4, --wf-color-border, --wf-color-muted, --wf-font-sm
- */
-/**
- * Chat/Message Component
- * チャット風メッセージ表示コンポーネント
- */
-
-@layer components {
-  /* Message Container */
-  .wf-message {
-    display: flex;
-    gap: var(--wf-space-3);
-    margin-bottom: var(--wf-space-4);
-    max-width: 100%;
-  }
-
-  /* Message Avatar */
-  .wf-message__avatar {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    background-color: var(--wf-color-accent-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--wf-color-text);
-    font-weight: 600;
-    font-size: var(--wf-font-sm);
-  }
-
-  .wf-message__avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Message Content */
-  .wf-message__content {
-    flex: 1;
-    min-width: 0;
-    max-width: 70%;
-  }
-
-  /* Message Header */
-  .wf-message__header {
-    display: flex;
-    align-items: center;
-    gap: var(--wf-space-2);
-    margin-bottom: var(--wf-space-1);
-  }
-
-  .wf-message__name {
-    font-weight: 600;
-    color: var(--wf-color-text);
-    font-size: var(--wf-font-sm);
-  }
-
-  .wf-message__time {
-    font-size: var(--wf-font-sm);
-    color: var(--wf-color-muted);
-  }
-
-  /* Message Bubble */
-  .wf-message__bubble {
-    background-color: var(--wf-surface-base);
-    border: 1px solid var(--wf-color-border);
-    border-radius: 12px;
-    padding: var(--wf-space-3);
-    word-wrap: break-word;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  }
-
-  /* Message Body */
-  .wf-message__body {
-    color: var(--wf-color-text);
-    line-height: 1.5;
-    font-size: var(--wf-font-md);
-  }
-
-  /* Message Footer (for reactions, etc.) */
-  .wf-message__footer {
-    margin-top: var(--wf-space-2);
-    font-size: var(--wf-font-sm);
-    color: var(--wf-color-muted);
-  }
-
-  /* Sent Message (Right Aligned) */
-  .wf-message-sent {
-    flex-direction: row-reverse;
-  }
-
-  .wf-message-sent .wf-message__content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  .wf-message-sent .wf-message__header {
-    flex-direction: row-reverse;
-  }
-
-  .wf-message-sent .wf-message__bubble {
-    background-color: var(--wf-primary-bg);
-    border-color: var(--wf-primary-bg-hover);
-    color: var(--wf-primary-fg);
-  }
-
-  .wf-message-sent .wf-message__body {
-    color: var(--wf-primary-fg);
-  }
-
-  /* System Message (Centered) */
-  .wf-message-system {
-    justify-content: center;
-    margin: var(--wf-space-3) 0;
-  }
-
-  .wf-message-system .wf-message__avatar {
-    display: none;
-  }
-
-  .wf-message-system .wf-message__content {
-    max-width: none;
-    text-align: center;
-  }
-
-  .wf-message-system .wf-message__bubble {
-    background-color: var(--wf-surface-muted);
-    border-color: var(--wf-color-border);
-    display: inline-block;
-    font-size: var(--wf-font-sm);
-    color: var(--wf-color-muted);
-  }
-
-  /* Message Status Indicators */
-  .wf-message__status {
-    font-size: var(--wf-font-sm);
-    color: var(--wf-color-muted);
-    margin-top: var(--wf-space-1);
-  }
-
-  .wf-message__status .wf-icon {
-    font-size: 12px;
-  }
-
-  .wf-message.is-read .wf-message__status {
-    color: var(--wf-color-accent);
-  }
-
-  .wf-message.is-sending .wf-message__bubble {
-    opacity: 0.6;
-  }
-
-  /* Compact Variant (No Avatar) */
-  .wf-message-compact .wf-message__avatar {
-    display: none;
-  }
-
-  .wf-message-compact {
-    margin-bottom: var(--wf-space-2);
-  }
-
-  /* Responsive */
-  @media (max-width: 600px) {
-    .wf-message__content {
-      max-width: 85%;
-    }
-
-    .wf-message__avatar {
-      width: 32px;
-      height: 32px;
-    }
-
-    .wf-message__bubble {
-      padding: var(--wf-space-2);
-    }
-  }
-
-  /* Accessibility */
-  @media (prefers-reduced-motion: reduce) {
-    .wf-message {
-      transition: none;
-    }
-  }
-}
-/*!
- * @component List Group
- * @description List Group component.
- * @selector .wf-list-group
- * @variants .wf-list-item, .wf-meta, .wf-icon
- * @variables --wf-color-border, --wf-radius-md, --wf-surface-base, --wf-space-3, --wf-space-4
- */
-@layer components {
-  /* List Group */
-  .wf-list-group {
-    display: block;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--wf-color-border);
-    border-radius: var(--wf-radius-md);
-    background: var(--wf-surface-base);
-    overflow: hidden;
-  }
-  .wf-list-item {
-    display: flex;
-    align-items: center;
-    gap: var(--wf-space-3);
-    padding: var(--wf-space-3) var(--wf-space-4);
-    border-bottom: 1px solid var(--wf-color-border);
-    color: var(--wf-color-text);
-    text-decoration: none;
-    width: 100%;
-    background: transparent;
-  }
-  .wf-list-item:last-child {
-    border-bottom: 0;
-  }
-  .wf-list-item:hover,
-  .wf-list-item:focus-visible {
-    background: var(--wf-surface-muted);
-  }
-  .wf-list-item.is-active {
-    background: var(--wf-surface-subtle);
-    color: var(--wf-color-accent);
-  }
-  .wf-list-item .wf-meta {
-    margin-left: auto;
-    color: var(--wf-color-muted);
-    font-size: var(--wf-font-sm);
-  }
-
-  /* Ensure buttons look like list items */
-  button.wf-list-item {
-    appearance: none;
-    -webkit-appearance: none;
-    background: none;
-    border: 0;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  a.wf-list-item {
-    display: flex;
-  }
-
-  /* Disabled state */
-  .wf-list-item.is-disabled,
-  .wf-list-item[aria-disabled="true"],
-  .wf-list-item:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  /* Optional icon size inside items */
-  .wf-list-item .wf-icon {
-    width: var(--wf-icon-md);
-    height: var(--wf-icon-md);
-    line-height: 1;
-    flex: 0 0 auto;
-  }
-}
-/*!
  * @component Avatar
  * @description Avatar component.
  * @selector .wf-avatar
@@ -2829,7 +2599,7 @@
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
@@ -3310,6 +3080,319 @@
     .wf-sidebar__submenu,
     .wf-sidebar__expand,
     .wf-sidebar-backdrop {
+      transition: none;
+    }
+  }
+}
+/*!
+ * @component Carousel
+ * @description Carousel component.
+ * @selector .wf-carousel
+ * @variants .wf-carousel-thumbnails, .wf-carousel-multiple, .wf-carousel-fade, .wf-carousel-16-9, .wf-carousel-4-3
+ * @variables --wf-surface-muted, --wf-duration-base, --wf-space-4, --wf-space-2, --wf-font-lg
+ */
+/**
+ * Image/Carousel Component
+ * 画像スライダーコンポーネント
+ */
+
+@layer components {
+  /* Carousel Container */
+  .wf-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--wf-surface-muted);
+  }
+
+  /* Carousel Track */
+  .wf-carousel__track {
+    display: flex;
+    transition: transform var(--wf-duration-base) ease;
+  }
+
+  /* Carousel Item */
+  .wf-carousel__item {
+    flex: 0 0 100%;
+    width: 100%;
+    position: relative;
+  }
+
+  .wf-carousel__item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Carousel Caption */
+  .wf-carousel__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--wf-space-4);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    color: white;
+  }
+
+  .wf-carousel__caption h3 {
+    margin: 0 0 var(--wf-space-2) 0;
+    font-size: var(--wf-font-lg);
+  }
+
+  .wf-carousel__caption p {
+    margin: 0;
+    font-size: var(--wf-font-sm);
+    opacity: 0.9;
+  }
+
+  /* Navigation Buttons */
+  .wf-carousel__button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--wf-duration-fast) ease;
+    z-index: 2;
+    color: #1f1f1f;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .wf-carousel__button:hover {
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .wf-carousel__button:focus-visible {
+    /* 画像の上でも見えるよう白と墨の二重リングにする */
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #1f1f1f;
+  }
+
+  .wf-carousel__button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .wf-carousel__button-prev {
+    left: var(--wf-space-4);
+  }
+
+  .wf-carousel__button-next {
+    right: var(--wf-space-4);
+  }
+
+  /* Indicators (Dots) */
+  .wf-carousel__indicators {
+    position: absolute;
+    bottom: var(--wf-space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--wf-space-2);
+    z-index: 2;
+  }
+
+  .wf-carousel__indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    transition: all var(--wf-duration-fast) ease;
+    padding: 0;
+  }
+
+  .wf-carousel__indicator:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .wf-carousel__indicator:focus-visible {
+    /* 画像の上でも見えるよう白と墨の二重リングにする */
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #1f1f1f;
+  }
+
+  .wf-carousel__indicator.is-active {
+    width: 24px;
+    border-radius: 4px;
+    background-color: white;
+  }
+
+  /* Thumbnails Variant */
+  .wf-carousel-thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wf-space-3);
+  }
+
+  .wf-carousel-thumbnails .wf-carousel__main {
+    order: 1;
+  }
+
+  .wf-carousel-thumbnails .wf-carousel__thumbs {
+    order: 2;
+    display: flex;
+    gap: var(--wf-space-2);
+    overflow-x: auto;
+    padding: var(--wf-space-2) 0;
+  }
+
+  .wf-carousel__thumb {
+    flex: 0 0 80px;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--wf-duration-fast) ease;
+    opacity: 0.6;
+  }
+
+  .wf-carousel__thumb:hover {
+    opacity: 1;
+  }
+
+  .wf-carousel__thumb.is-active {
+    opacity: 1;
+    border-color: var(--wf-color-accent);
+  }
+
+  .wf-carousel__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Autoplay Indicator（文字ではなく図形で描き、読み上げ・フォント差の影響を受けないようにする） */
+  .wf-carousel__button-play::before {
+    content: "";
+    box-sizing: border-box;
+  }
+  .wf-carousel.is-playing .wf-carousel__button-play::before {
+    /* 一時停止: 2 本の縦棒 */
+    width: 12px;
+    height: 14px;
+    border-left: 4px solid currentColor;
+    border-right: 4px solid currentColor;
+  }
+  .wf-carousel:not(.is-playing) .wf-carousel__button-play::before {
+    /* 再生: 右向きの三角形（見た目の重心を合わせるため少し右へ） */
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-left: 12px solid currentColor;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+
+  /* Multiple Items Variant */
+  .wf-carousel-multiple .wf-carousel__item {
+    flex: 0 0 33.333%;
+    padding: 0 var(--wf-space-2);
+  }
+
+  @media (max-width: 900px) {
+    .wf-carousel-multiple .wf-carousel__item {
+      flex: 0 0 50%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wf-carousel-multiple .wf-carousel__item {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Fade Transition Variant */
+  .wf-carousel-fade .wf-carousel__track {
+    position: relative;
+  }
+
+  .wf-carousel-fade .wf-carousel__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity var(--wf-duration-base) ease;
+    pointer-events: none;
+  }
+
+  .wf-carousel-fade .wf-carousel__item.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+  }
+
+  /* Aspect Ratio Control */
+  .wf-carousel-16-9 .wf-carousel__item img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .wf-carousel-4-3 .wf-carousel__item img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .wf-carousel-square .wf-carousel__item img {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .wf-carousel__button {
+      width: 36px;
+      height: 36px;
+    }
+
+    .wf-carousel__button-prev {
+      left: var(--wf-space-2);
+    }
+
+    .wf-carousel__button-next {
+      right: var(--wf-space-2);
+    }
+
+    .wf-carousel__caption {
+      padding: var(--wf-space-3);
+    }
+
+    .wf-carousel__caption h3 {
+      font-size: var(--wf-font-md);
+    }
+  }
+
+  /* Accessibility */
+  .wf-carousel__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wf-carousel__track,
+    .wf-carousel__item,
+    .wf-carousel__button,
+    .wf-carousel__indicator,
+    .wf-carousel__thumb {
       transition: none;
     }
   }
@@ -4537,88 +4620,5 @@
   .wf-focus\:outline-none:focus-visible {
     outline: 2px solid transparent;
     outline-offset: 2px;
-  }
-}
-/*!
- * @component Stamp
- * @description Stamp component.
- * @selector .wf-stamp
- * @variants 
- * @variables --wf-stamp-py, --wf-stamp-px, --wf-stamp-weight, --wf-stamp-color, --wf-surface-base
- */
-@layer components {
-  /* Stamp (判子) */
-  .wf-stamp {
-    display: inline-block;
-    padding: var(--wf-stamp-py) var(--wf-stamp-px);
-    border: var(--wf-stamp-weight) solid var(--wf-stamp-color);
-    color: var(--wf-stamp-color);
-    background: var(--wf-surface-base);
-    border-radius: var(--wf-radius-full);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-decoration: none;
-    line-height: 1;
-  }
-  .wf-stamp:hover {
-    filter: saturate(1.1);
-  }
-}
-/*!
- * @component Header
- * @description Header component.
- * @selector .wf-header
- * @variants .wf-header--no-stripe, .wf-header-noren
- * @variables --wf-header-bg, --wf-header-fg, --wf-color-accent, --wf-surface-subtle
- */
-@layer components {
-  /* Header - Default style with noren (暖簾) design */
-  /* 墨色グラデーション + ストライプ装飾がデフォルト。墨色はモードによらず固定なので、文字色も固定の --wf-header-fg を使う */
-  /* .wf-header-noren は後方互換のためのエイリアス */
-  .wf-header,
-  .wf-header-noren {
-    background: linear-gradient(
-      180deg,
-      var(--wf-header-bg) 0%,
-      color-mix(in srgb, var(--wf-header-bg) 95%, transparent) 100%
-    );
-    color: var(--wf-header-fg);
-    padding: 2rem 0;
-    position: relative;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-  }
-  .wf-header h1,
-  .wf-header h2,
-  .wf-header-noren h1,
-  .wf-header-noren h2 {
-    margin: 0;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-  }
-
-  /* Theme color stripe (テーマカラーストライプ) - デフォルトで全ヘッダーに適用 */
-  .wf-header::after,
-  .wf-header-noren::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--wf-primary-bg),
-      var(--wf-primary-bg) 10px,
-      var(--wf-header-fg) 10px,
-      var(--wf-header-fg) 20px,
-      var(--wf-primary-bg) 20px,
-      var(--wf-primary-bg) 30px
-    );
-  }
-
-  /* Modifier: ストライプなしヘッダー */
-  .wf-header--no-stripe::after {
-    display: none;
   }
 }

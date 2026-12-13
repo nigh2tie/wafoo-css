@@ -45,7 +45,7 @@ import 'wafoo-css/dist/wafoo.css';
 
 #### Core Only (Lightweight)
 Includes only essential components (Base, Grid, Buttons, Forms, Cards, Navbar).
-~20KB gzipped.
+~13KB gzipped.
 
 ```javascript
 import 'wafoo-css/core';
@@ -55,7 +55,7 @@ import 'wafoo-css/dist/wafoo-core.css';
 
 #### Extras (Optional Add-ons)
 Includes interactive components (Modals, Tabs, Carousel, etc.).
-~20KB gzipped.
+~11KB gzipped.
 
 ```javascript
 import 'wafoo-css/extras';
@@ -196,7 +196,7 @@ npm run build
 - **和風コンポーネント** - 判子（ハンコ）、暖簾ヘッダー、和紙風カード
 - **漢数字サポート** - 壱・弐・参・肆などの表示
 - **拡張されたデザイントークン** - 行間、シャドウ、アニメーション時間、イージング関数を体系化
-- **軽量** - Core/Extrasともにgzip圧縮後 ~20KB 目安（Full ~30KB）
+- **軽量** - gzip圧縮後 Core ~13KB、Extras ~11KB（Full ~23KB）
 - **自動初期化** - `data-wf-*`属性による宣言的なコンポーネント制御
 
 ## クイックリファレンス
@@ -240,13 +240,14 @@ wafoo-css/
 │   ├── tokens.css       # デザイントークン（色、スペーシング等）
 │   ├── base.css         # ベーススタイル
 │   ├── components/      # コンポーネントCSS（43ファイル）
-│   ├── utilities.css    # ユーティリティクラス
-│   ├── themes.css       # 10種類のテーマ
+│   ├── utilities-core.css    # ユーティリティクラス（Core。自動生成）
+│   ├── utilities-extras.css  # ユーティリティクラス（Extras。自動生成）
+│   ├── themes.css       # 色テーマ
 │   └── js/
-│       └── wafoo.js     # インタラクティブコンポーネント（タブ、モーダル等）
+│       └── wafoo-core.js     # インタラクティブコンポーネント（タブ、モーダル等）
 │
 ├── scripts/
-│   ├── build.sh         # ビルドスクリプト
+│   ├── build.js         # ビルドスクリプト
 │   └── generate-utilities.js  # ユーティリティ自動生成
 │
 └── package.json         # 依存関係
@@ -273,20 +274,22 @@ npx http-server -p 8000
 ### CSSをビルド
 
 ```bash
-# src/のCSSを結合/圧縮し、必要に応じてJSパッチも反映して dist/ に出力
+# src/ の CSS と JS を結合・圧縮して dist/ と docs/ に出力
 npm run build
 ```
 
 このコマンドは以下を実行します。
 
-1. src/配下のCSSを結合（@layer順）
-2. PostCSS（autoprefixer/cssnano）で最適化
-3. `src/js/wafoo.js` が存在する場合、`dist/wafoo.js` の末尾に連結してJSを再出力（簡易minifyも実施）
+1. 配色のコントラスト検証、ユーティリティ CSS（`src/utilities-*.css`）とトークン JSON の生成
+2. src/ 配下の CSS を `scripts/build.js` の `COMPONENTS` の順に結合し、core / extras / full を出力
+3. PostCSS（autoprefixer / cssnano）で圧縮
+4. `src/js/wafoo-core.js` を `dist/wafoo.js` に出力（`WFUI.version` に package.json の version を埋め込み、terser で圧縮）
+5. dist/ の CSS と JS を docs/ にコピー
 
 ### ユーティリティクラスを再生成
 
 ```bash
-# src/utilities.css を再生成
+# src/utilities-core.css と src/utilities-extras.css を再生成（npm run build でも実行される）
 npm run generate:utils
 ```
 
@@ -873,6 +876,7 @@ API対応ブラウザで動作します。
 /* スペーシング */
 .wf-mt-{0,2,4,6,8,10,12}   /* margin-top */
 .wf-mb-{0,2,4,6,8,10,12}   /* margin-bottom */
+.wf-mi-* / .wf-mbl-*       /* margin-inline / margin-block（論理プロパティ。pi / pbl も同様） */
 .wf-p-{0,2,4,6,8,10,12}    /* padding */
 
 /* テキスト色 */
@@ -948,16 +952,15 @@ npm run build
 
 ### コンポーネントを削除する
 
-`scripts/build.sh` の `FILES` 配列から不要なコンポーネントを削除。
+`scripts/build.js` の `COMPONENTS` で、不要なコンポーネントに `skip: true` を付けます。
 
-```bash
-FILES=(
-  "$ROOT_DIR/src/tokens.css"
-  "$ROOT_DIR/src/base.css"
-  "$ROOT_DIR/src/components/buttons.css"
-  # "$ROOT_DIR/src/components/modal.css"  ← コメントアウトで除外
-  # ...
-)
+```js
+const COMPONENTS = [
+  { name: "container", core: true },
+  { name: "buttons", core: true },
+  { name: "modal", skip: true }, // ← どのファイルにも含めない
+  // ...
+];
 ```
 
 ビルドすると、そのコンポーネントが含まれないCSSが生成されます。

@@ -6,6 +6,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const prettier = require("prettier");
 
 const config = {
   spacing: {
@@ -25,6 +26,18 @@ const config = {
       pl: "padding-left",
       px: ["padding-left", "padding-right"],
       py: ["padding-top", "padding-bottom"]
+    },
+    // 論理プロパティ（書字方向に追従する）。
+    // mb / pb は margin-bottom / padding-bottom なので、block 方向は mbl / pbl とする
+    logical: {
+      mi: "margin-inline",
+      mis: "margin-inline-start",
+      mie: "margin-inline-end",
+      mbl: "margin-block",
+      pi: "padding-inline",
+      pis: "padding-inline-start",
+      pie: "padding-inline-end",
+      pbl: "padding-block"
     }
   },
   gap: {
@@ -88,10 +101,20 @@ const config = {
 };
 
 function generateSpacing() {
-  let css = "/* Spacing */\n";
+  return (
+    generateSpacingClasses("/* Spacing */", config.spacing.properties) +
+    generateSpacingClasses(
+      "\n/* Spacing - logical properties (RTL / vertical writing aware) */",
+      config.spacing.logical
+    )
+  );
+}
+
+function generateSpacingClasses(heading, propertyMap) {
+  let css = `${heading}\n`;
   const { spacing } = config;
 
-  for (const [prefix, properties] of Object.entries(spacing.properties)) {
+  for (const [prefix, properties] of Object.entries(propertyMap)) {
     for (const value of spacing.values) {
       const className = `.wf-${prefix}-${value}`;
       const varName = value === 0 ? "0" : `var(--wf-space-${value})`;
@@ -565,7 +588,15 @@ function generateCoreStaticUtilities() {
 `;
 }
 
-function generate() {
+// 生成物はリポジトリにコミットするため、prettier で整形してから書き出す
+async function writeFormatted(filePath, css) {
+  const options = (await prettier.resolveConfig(filePath)) || {};
+  const formatted = await prettier.format(css, { ...options, filepath: filePath });
+  fs.writeFileSync(filePath, formatted, "utf8");
+  console.log(`Generated: ${filePath}`);
+}
+
+async function generate() {
   // Core Utilities
   const coreOutput =
     "@layer utilities {\n" +
@@ -585,8 +616,7 @@ function generate() {
     "}\n";
 
   const corePath = path.join(__dirname, "..", "src", "utilities-core.css");
-  fs.writeFileSync(corePath, coreOutput, "utf8");
-  console.log(`Generated: ${corePath}`);
+  await writeFormatted(corePath, coreOutput);
 
   // Extras Utilities
   const extrasOutput =
@@ -598,8 +628,7 @@ function generate() {
     "}\n";
 
   const extrasPath = path.join(__dirname, "..", "src", "utilities-extras.css");
-  fs.writeFileSync(extrasPath, extrasOutput, "utf8");
-  console.log(`Generated: ${extrasPath}`);
+  await writeFormatted(extrasPath, extrasOutput);
 }
 
 // Helper functions for split generation
@@ -782,7 +811,10 @@ function generateExtendedSizingUtilities() {
 
 // Run if called directly
 if (require.main === module) {
-  generate();
+  generate().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
 }
 
 module.exports = { generate };

@@ -1,15 +1,12 @@
 module.exports = {
   plugins: {
-    // ベンダープレフィックス自動追加
-    // ブラウザターゲットは .browserslistrc を参照
+    // ベンダープレフィックス自動追加（対象ブラウザは package.json の browserslist）
     autoprefixer: {},
-    // CSS圧縮最適化
+    // CSS圧縮最適化（既定のプリセット。/*! */ のコメントも削除する）
     cssnano: {
-      preset: ['default', {
-        discardComments: {
-          removeAll: true,
-        },
-      }]
+      options: {
+        discardComments: { removeAll: true }
+      }
     }
   }
-}
+};

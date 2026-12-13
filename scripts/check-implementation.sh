@@ -118,7 +118,7 @@ echo ""
 echo "=== ビルド統合確認 ==="
 echo ""
 
-check_grep "data-table.css|autocomplete.css|snackbar.css" "scripts/build.sh" "ビルドスクリプト統合"
+check_grep "data-table.css|autocomplete.css|snackbar.css" "scripts/build.js" "ビルドスクリプト統合"
 check_file "dist/wafoo.css" "ビルド済みCSS"
 check_file "dist/wafoo.js" "ビルド済みJavaScript"
 

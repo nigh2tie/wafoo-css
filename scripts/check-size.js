@@ -4,6 +4,7 @@ const zlib = require("zlib");
 
 const LIMITS = {
   "dist/wafoo-core.min.css": 15 * 1024, // 15KB
+  "dist/wafoo-extras.min.css": 15 * 1024, // 15KB
   "dist/wafoo.min.css": 25 * 1024, // 25KB
   "dist/wafoo.min.js": 15 * 1024 // 15KB
 };

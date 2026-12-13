@@ -7,6 +7,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `.wf-mb-*` / `.wf-pb-*` が、v1.1.0 で追加した論理プロパティの同名クラス（margin-block / padding-block）に上書きされ、下だけでなく上にも余白が付いていた問題を修正（ドキュメントどおり margin-bottom / padding-bottom に戻した）
+- `wafoo.js` を `async` 属性や動的読み込みで DOMContentLoaded の後に読み込むと、コンポーネントが初期化されなかった問題を修正
+- 後から DOM に追加した要素そのもの（例: 追加した `.wf-tabs`）が初期化されなかった問題を修正（中に含まれる要素だけが対象になっていた）
+- `WFUI.version` が `"1.0.0"` のままだった問題を修正（ビルド時に package.json の version を埋め込む）
+
+### Changed
+
+- 論理プロパティの block 方向のクラス名を `.wf-mbl-*` / `.wf-pbl-*` に変更（`.wf-mb-*` / `.wf-pb-*` との衝突を解消）
+- 評価・カルーセルの読み上げ専用要素の隠し方を、非推奨の `clip` から `clip-path` に変更
+- ビルドスクリプトを `scripts/build.js` に一本化（コンポーネントの並びを1か所で管理）。未使用の `src/utilities.css` と空の `src/js/wafoo.js` を削除
+- 開発用の依存ライブラリを更新（stylelint 18、cssnano 10、html-validate 11、postcss-cli 12、Playwright 1.66 など）
+- main への push では CI のテストに通ったときだけ公開するよう変更。semantic-release のバージョンを固定
+- wafoo-react-helpers / wafoo-vue-helpers（未公開）を、ビルドなしで使える ES モジュールに変更し、存在しないクラス（`wf-btn-ghost` など）を出力しないよう修正
+
 ## [2.0.0] - 2026-10-02
 
 ### Breaking Changes
@@ -108,7 +124,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **論理プロパティ**: RTL レイアウト対応のためのユーティリティクラス
   - `wf-mi-*`: margin-inline (左右マージン)
   - `wf-pi-*`: padding-inline (左右パディング)
-  - `wf-mb-*` / `wf-pb-*`: margin-block / padding-block (上下)
+  - `wf-mb-*` / `wf-pb-*`: margin-block / padding-block (上下)（※ 既存の margin-bottom 用クラスと衝突していたため、Unreleased で `wf-mbl-*` / `wf-pbl-*` に改名）
 
 - **モーション制御**: `prefers-reduced-motion` への対応強化
   - `--wf-enable-motion` トークン: アニメーションの一括制御フラグ

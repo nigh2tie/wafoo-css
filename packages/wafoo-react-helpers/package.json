@@ -2,10 +2,21 @@
   "name": "wafoo-react-helpers",
   "version": "0.1.0",
   "description": "React helpers for Wafoo CSS",
+  "type": "module",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
+  "sideEffects": false,
   "keywords": [
     "wafoo",
     "css",

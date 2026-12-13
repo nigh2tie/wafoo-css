@@ -1710,6 +1710,255 @@
   }
 }
 /*!
+ * @component Navbar
+ * @description Navbar component.
+ * @selector .wf-navbar
+ * @variants .wf-navbar-brand, .wf-navbar-nav, .wf-nav-item, .wf-nav-link, .wf-hamburger
+ * @variables --wf-space-2, --wf-surface-base, --wf-color-border, --wf-space-4, --wf-color-text
+ */
+@layer components {
+  /* Navbar */
+  .wf-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wf-space-2);
+    background: var(--wf-surface-base);
+    border-bottom: 1px solid var(--wf-color-border);
+    padding: var(--wf-space-2) var(--wf-space-4);
+  }
+  .wf-navbar-brand {
+    font-weight: 700;
+    color: var(--wf-color-text);
+    text-decoration: none;
+  }
+  .wf-navbar-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--wf-space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .wf-nav-item {
+    display: block;
+  }
+  .wf-nav-link {
+    display: inline-block;
+    padding: var(--wf-space-2) var(--wf-space-3);
+    border-radius: var(--wf-radius-md);
+    color: var(--wf-color-text);
+    text-decoration: none;
+  }
+  .wf-nav-link:hover,
+  .wf-nav-link:focus-visible {
+    background: var(--wf-surface-muted);
+  }
+  .wf-nav-link.is-active {
+    color: var(--wf-color-accent);
+    background: var(--wf-surface-subtle);
+  }
+
+  /* Hamburger Menu Icon */
+  .wf-hamburger {
+    display: none; /* デフォルトは非表示（モバイルで表示） */
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+  }
+
+  .wf-hamburger__line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--wf-color-text);
+    transition: all 0.3s ease;
+    transform-origin: center center;
+  }
+
+  .wf-hamburger__line:nth-child(1) {
+    top: 4px;
+  }
+
+  .wf-hamburger__line:nth-child(2) {
+    top: 11px;
+  }
+
+  .wf-hamburger__line:nth-child(3) {
+    top: 18px;
+  }
+
+  /* アクティブ状態（×印） */
+  .wf-hamburger.is-active .wf-hamburger__line:nth-child(1) {
+    top: 11px;
+    transform: rotate(45deg);
+  }
+
+  .wf-hamburger.is-active .wf-hamburger__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .wf-hamburger.is-active .wf-hamburger__line:nth-child(3) {
+    top: 11px;
+    transform: rotate(-45deg);
+  }
+
+  /* Reduced motion対応 */
+  @media (prefers-reduced-motion: reduce) {
+    .wf-hamburger__line {
+      transition: none;
+    }
+  }
+
+  /* Navbar variant: Primary (テーマカラー対応) */
+  .wf-navbar-primary {
+    background: var(--wf-primary-bg);
+    border-bottom-color: transparent;
+  }
+  .wf-navbar-primary .wf-navbar-brand {
+    color: var(--wf-primary-fg);
+  }
+  .wf-navbar-primary .wf-nav-link {
+    color: var(--wf-primary-fg);
+  }
+  /* 背景は primary-fg との組み合わせを検証済みの hover / active 色を使う */
+  .wf-navbar-primary .wf-nav-link:hover,
+  .wf-navbar-primary .wf-nav-link:focus-visible {
+    background: var(--wf-primary-bg-hover);
+  }
+  .wf-navbar-primary .wf-nav-link.is-active {
+    background: var(--wf-primary-bg-active);
+    box-shadow: inset 0 -2px 0 var(--wf-primary-fg);
+  }
+  .wf-navbar-primary .wf-nav-link:focus-visible {
+    outline-color: var(--wf-primary-fg);
+  }
+  .wf-navbar-primary .wf-hamburger__line {
+    background-color: var(--wf-primary-fg);
+  }
+
+  /* モバイル対応: デフォルト（ハンバーガーなし） */
+  @media (max-width: 768px) {
+    /* ナビバーを縦並びに */
+    .wf-navbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* ナビゲーションリストも縦並びに */
+    .wf-navbar-nav {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* ナビゲーション項目をフル幅に */
+    .wf-nav-item {
+      width: 100%;
+    }
+
+    /* リンクをブロック表示 */
+    .wf-nav-link {
+      display: block;
+      width: 100%;
+    }
+
+    /* ハンバーガーメニューがある場合の上書き */
+    .wf-hamburger {
+      display: flex;
+      align-self: flex-end;
+      position: absolute;
+      top: var(--wf-space-2);
+      right: var(--wf-space-4);
+    }
+
+    /* ハンバーガーがある場合はサイドドロワーに */
+    .wf-navbar:has(.wf-hamburger) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .wf-navbar:has(.wf-hamburger) .wf-navbar-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--wf-surface-base);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--wf-space-6);
+      box-shadow: var(--wf-shadow-lg);
+      /* 閉じている間は画面外へ移動し、visibility でキーボード操作の対象からも外す */
+      transform: translateX(calc(-100% - 24px));
+      visibility: hidden;
+      transition:
+        transform 0.3s ease,
+        visibility 0s linear 0.3s;
+      z-index: var(--wf-z-drawer);
+    }
+
+    .wf-navbar:has(.wf-hamburger) .wf-navbar-nav.is-open {
+      transform: none;
+      visibility: visible;
+      transition:
+        transform 0.3s ease,
+        visibility 0s;
+    }
+
+    .wf-navbar:has(.wf-hamburger) .wf-nav-link {
+      padding: var(--wf-space-3) var(--wf-space-4);
+    }
+
+    /* Primary variant - モバイル時のサイドドロワー背景色 */
+    .wf-navbar-primary:has(.wf-hamburger) .wf-navbar-nav {
+      background: var(--wf-primary-bg);
+    }
+  }
+}
+/*!
+ * @component Breadcrumb
+ * @description Breadcrumb component.
+ * @selector .wf-breadcrumb
+ * @variants .wf-breadcrumb-item
+ * @variables --wf-space-2, --wf-color-muted, --wf-link-color, --wf-link-color-hover, --wf-space-1
+ */
+@layer components {
+  /* Breadcrumb */
+  .wf-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wf-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .wf-breadcrumb-item {
+    color: var(--wf-color-muted);
+  }
+  .wf-breadcrumb-item a {
+    color: var(--wf-link-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .wf-breadcrumb-item a:hover {
+    color: var(--wf-link-color-hover);
+    border-bottom-color: currentColor;
+  }
+  .wf-breadcrumb-item + .wf-breadcrumb-item::before {
+    content: "/";
+    margin: 0 var(--wf-space-1);
+    color: var(--wf-color-muted);
+  }
+}
+/*!
  * @component Grid
  * @description Grid component.
  * @selector .wf-row
@@ -1979,255 +2228,6 @@
     .wf-offset-md-4 {
       margin-left: 33.333333%;
     }
-  }
-}
-/*!
- * @component Navbar
- * @description Navbar component.
- * @selector .wf-navbar
- * @variants .wf-navbar-brand, .wf-navbar-nav, .wf-nav-item, .wf-nav-link, .wf-hamburger
- * @variables --wf-space-2, --wf-surface-base, --wf-color-border, --wf-space-4, --wf-color-text
- */
-@layer components {
-  /* Navbar */
-  .wf-navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--wf-space-2);
-    background: var(--wf-surface-base);
-    border-bottom: 1px solid var(--wf-color-border);
-    padding: var(--wf-space-2) var(--wf-space-4);
-  }
-  .wf-navbar-brand {
-    font-weight: 700;
-    color: var(--wf-color-text);
-    text-decoration: none;
-  }
-  .wf-navbar-nav {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--wf-space-2);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .wf-nav-item {
-    display: block;
-  }
-  .wf-nav-link {
-    display: inline-block;
-    padding: var(--wf-space-2) var(--wf-space-3);
-    border-radius: var(--wf-radius-md);
-    color: var(--wf-color-text);
-    text-decoration: none;
-  }
-  .wf-nav-link:hover,
-  .wf-nav-link:focus-visible {
-    background: var(--wf-surface-muted);
-  }
-  .wf-nav-link.is-active {
-    color: var(--wf-color-accent);
-    background: var(--wf-surface-subtle);
-  }
-
-  /* Hamburger Menu Icon */
-  .wf-hamburger {
-    display: none; /* デフォルトは非表示（モバイルで表示） */
-    position: relative;
-    width: 24px;
-    height: 24px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    z-index: 10;
-  }
-
-  .wf-hamburger__line {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--wf-color-text);
-    transition: all 0.3s ease;
-    transform-origin: center center;
-  }
-
-  .wf-hamburger__line:nth-child(1) {
-    top: 4px;
-  }
-
-  .wf-hamburger__line:nth-child(2) {
-    top: 11px;
-  }
-
-  .wf-hamburger__line:nth-child(3) {
-    top: 18px;
-  }
-
-  /* アクティブ状態（×印） */
-  .wf-hamburger.is-active .wf-hamburger__line:nth-child(1) {
-    top: 11px;
-    transform: rotate(45deg);
-  }
-
-  .wf-hamburger.is-active .wf-hamburger__line:nth-child(2) {
-    opacity: 0;
-  }
-
-  .wf-hamburger.is-active .wf-hamburger__line:nth-child(3) {
-    top: 11px;
-    transform: rotate(-45deg);
-  }
-
-  /* Reduced motion対応 */
-  @media (prefers-reduced-motion: reduce) {
-    .wf-hamburger__line {
-      transition: none;
-    }
-  }
-
-  /* Navbar variant: Primary (テーマカラー対応) */
-  .wf-navbar-primary {
-    background: var(--wf-primary-bg);
-    border-bottom-color: transparent;
-  }
-  .wf-navbar-primary .wf-navbar-brand {
-    color: var(--wf-primary-fg);
-  }
-  .wf-navbar-primary .wf-nav-link {
-    color: var(--wf-primary-fg);
-  }
-  /* 背景は primary-fg との組み合わせを検証済みの hover / active 色を使う */
-  .wf-navbar-primary .wf-nav-link:hover,
-  .wf-navbar-primary .wf-nav-link:focus-visible {
-    background: var(--wf-primary-bg-hover);
-  }
-  .wf-navbar-primary .wf-nav-link.is-active {
-    background: var(--wf-primary-bg-active);
-    box-shadow: inset 0 -2px 0 var(--wf-primary-fg);
-  }
-  .wf-navbar-primary .wf-nav-link:focus-visible {
-    outline-color: var(--wf-primary-fg);
-  }
-  .wf-navbar-primary .wf-hamburger__line {
-    background-color: var(--wf-primary-fg);
-  }
-
-  /* モバイル対応: デフォルト（ハンバーガーなし） */
-  @media (max-width: 768px) {
-    /* ナビバーを縦並びに */
-    .wf-navbar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    /* ナビゲーションリストも縦並びに */
-    .wf-navbar-nav {
-      flex-direction: column;
-      width: 100%;
-    }
-
-    /* ナビゲーション項目をフル幅に */
-    .wf-nav-item {
-      width: 100%;
-    }
-
-    /* リンクをブロック表示 */
-    .wf-nav-link {
-      display: block;
-      width: 100%;
-    }
-
-    /* ハンバーガーメニューがある場合の上書き */
-    .wf-hamburger {
-      display: flex;
-      align-self: flex-end;
-      position: absolute;
-      top: var(--wf-space-2);
-      right: var(--wf-space-4);
-    }
-
-    /* ハンバーガーがある場合はサイドドロワーに */
-    .wf-navbar:has(.wf-hamburger) {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    .wf-navbar:has(.wf-hamburger) .wf-navbar-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 280px;
-      height: 100vh;
-      height: 100dvh;
-      background: var(--wf-surface-base);
-      flex-direction: column;
-      align-items: flex-start;
-      padding: var(--wf-space-6);
-      box-shadow: var(--wf-shadow-lg);
-      /* 閉じている間は画面外へ移動し、visibility でキーボード操作の対象からも外す */
-      transform: translateX(calc(-100% - 24px));
-      visibility: hidden;
-      transition:
-        transform 0.3s ease,
-        visibility 0s linear 0.3s;
-      z-index: var(--wf-z-drawer);
-    }
-
-    .wf-navbar:has(.wf-hamburger) .wf-navbar-nav.is-open {
-      transform: none;
-      visibility: visible;
-      transition:
-        transform 0.3s ease,
-        visibility 0s;
-    }
-
-    .wf-navbar:has(.wf-hamburger) .wf-nav-link {
-      padding: var(--wf-space-3) var(--wf-space-4);
-    }
-
-    /* Primary variant - モバイル時のサイドドロワー背景色 */
-    .wf-navbar-primary:has(.wf-hamburger) .wf-navbar-nav {
-      background: var(--wf-primary-bg);
-    }
-  }
-}
-/*!
- * @component Breadcrumb
- * @description Breadcrumb component.
- * @selector .wf-breadcrumb
- * @variants .wf-breadcrumb-item
- * @variables --wf-space-2, --wf-color-muted, --wf-link-color, --wf-link-color-hover, --wf-space-1
- */
-@layer components {
-  /* Breadcrumb */
-  .wf-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--wf-space-2);
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .wf-breadcrumb-item {
-    color: var(--wf-color-muted);
-  }
-  .wf-breadcrumb-item a {
-    color: var(--wf-link-color);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-  }
-  .wf-breadcrumb-item a:hover {
-    color: var(--wf-link-color-hover);
-    border-bottom-color: currentColor;
-  }
-  .wf-breadcrumb-item + .wf-breadcrumb-item::before {
-    content: "/";
-    margin: 0 var(--wf-space-1);
-    color: var(--wf-color-muted);
   }
 }
 @layer utilities {
@@ -2876,6 +2876,344 @@
   .wf-py-20 {
     padding-top: var(--wf-space-20);
     padding-bottom: var(--wf-space-20);
+  }
+
+  /* Spacing - logical properties (RTL / vertical writing aware) */
+  .wf-mi-0 {
+    margin-inline: 0;
+  }
+  .wf-mi-1 {
+    margin-inline: var(--wf-space-1);
+  }
+  .wf-mi-2 {
+    margin-inline: var(--wf-space-2);
+  }
+  .wf-mi-3 {
+    margin-inline: var(--wf-space-3);
+  }
+  .wf-mi-4 {
+    margin-inline: var(--wf-space-4);
+  }
+  .wf-mi-5 {
+    margin-inline: var(--wf-space-5);
+  }
+  .wf-mi-6 {
+    margin-inline: var(--wf-space-6);
+  }
+  .wf-mi-7 {
+    margin-inline: var(--wf-space-7);
+  }
+  .wf-mi-8 {
+    margin-inline: var(--wf-space-8);
+  }
+  .wf-mi-10 {
+    margin-inline: var(--wf-space-10);
+  }
+  .wf-mi-12 {
+    margin-inline: var(--wf-space-12);
+  }
+  .wf-mi-14 {
+    margin-inline: var(--wf-space-14);
+  }
+  .wf-mi-16 {
+    margin-inline: var(--wf-space-16);
+  }
+  .wf-mi-20 {
+    margin-inline: var(--wf-space-20);
+  }
+  .wf-mis-0 {
+    margin-inline-start: 0;
+  }
+  .wf-mis-1 {
+    margin-inline-start: var(--wf-space-1);
+  }
+  .wf-mis-2 {
+    margin-inline-start: var(--wf-space-2);
+  }
+  .wf-mis-3 {
+    margin-inline-start: var(--wf-space-3);
+  }
+  .wf-mis-4 {
+    margin-inline-start: var(--wf-space-4);
+  }
+  .wf-mis-5 {
+    margin-inline-start: var(--wf-space-5);
+  }
+  .wf-mis-6 {
+    margin-inline-start: var(--wf-space-6);
+  }
+  .wf-mis-7 {
+    margin-inline-start: var(--wf-space-7);
+  }
+  .wf-mis-8 {
+    margin-inline-start: var(--wf-space-8);
+  }
+  .wf-mis-10 {
+    margin-inline-start: var(--wf-space-10);
+  }
+  .wf-mis-12 {
+    margin-inline-start: var(--wf-space-12);
+  }
+  .wf-mis-14 {
+    margin-inline-start: var(--wf-space-14);
+  }
+  .wf-mis-16 {
+    margin-inline-start: var(--wf-space-16);
+  }
+  .wf-mis-20 {
+    margin-inline-start: var(--wf-space-20);
+  }
+  .wf-mie-0 {
+    margin-inline-end: 0;
+  }
+  .wf-mie-1 {
+    margin-inline-end: var(--wf-space-1);
+  }
+  .wf-mie-2 {
+    margin-inline-end: var(--wf-space-2);
+  }
+  .wf-mie-3 {
+    margin-inline-end: var(--wf-space-3);
+  }
+  .wf-mie-4 {
+    margin-inline-end: var(--wf-space-4);
+  }
+  .wf-mie-5 {
+    margin-inline-end: var(--wf-space-5);
+  }
+  .wf-mie-6 {
+    margin-inline-end: var(--wf-space-6);
+  }
+  .wf-mie-7 {
+    margin-inline-end: var(--wf-space-7);
+  }
+  .wf-mie-8 {
+    margin-inline-end: var(--wf-space-8);
+  }
+  .wf-mie-10 {
+    margin-inline-end: var(--wf-space-10);
+  }
+  .wf-mie-12 {
+    margin-inline-end: var(--wf-space-12);
+  }
+  .wf-mie-14 {
+    margin-inline-end: var(--wf-space-14);
+  }
+  .wf-mie-16 {
+    margin-inline-end: var(--wf-space-16);
+  }
+  .wf-mie-20 {
+    margin-inline-end: var(--wf-space-20);
+  }
+  .wf-mbl-0 {
+    margin-block: 0;
+  }
+  .wf-mbl-1 {
+    margin-block: var(--wf-space-1);
+  }
+  .wf-mbl-2 {
+    margin-block: var(--wf-space-2);
+  }
+  .wf-mbl-3 {
+    margin-block: var(--wf-space-3);
+  }
+  .wf-mbl-4 {
+    margin-block: var(--wf-space-4);
+  }
+  .wf-mbl-5 {
+    margin-block: var(--wf-space-5);
+  }
+  .wf-mbl-6 {
+    margin-block: var(--wf-space-6);
+  }
+  .wf-mbl-7 {
+    margin-block: var(--wf-space-7);
+  }
+  .wf-mbl-8 {
+    margin-block: var(--wf-space-8);
+  }
+  .wf-mbl-10 {
+    margin-block: var(--wf-space-10);
+  }
+  .wf-mbl-12 {
+    margin-block: var(--wf-space-12);
+  }
+  .wf-mbl-14 {
+    margin-block: var(--wf-space-14);
+  }
+  .wf-mbl-16 {
+    margin-block: var(--wf-space-16);
+  }
+  .wf-mbl-20 {
+    margin-block: var(--wf-space-20);
+  }
+  .wf-pi-0 {
+    padding-inline: 0;
+  }
+  .wf-pi-1 {
+    padding-inline: var(--wf-space-1);
+  }
+  .wf-pi-2 {
+    padding-inline: var(--wf-space-2);
+  }
+  .wf-pi-3 {
+    padding-inline: var(--wf-space-3);
+  }
+  .wf-pi-4 {
+    padding-inline: var(--wf-space-4);
+  }
+  .wf-pi-5 {
+    padding-inline: var(--wf-space-5);
+  }
+  .wf-pi-6 {
+    padding-inline: var(--wf-space-6);
+  }
+  .wf-pi-7 {
+    padding-inline: var(--wf-space-7);
+  }
+  .wf-pi-8 {
+    padding-inline: var(--wf-space-8);
+  }
+  .wf-pi-10 {
+    padding-inline: var(--wf-space-10);
+  }
+  .wf-pi-12 {
+    padding-inline: var(--wf-space-12);
+  }
+  .wf-pi-14 {
+    padding-inline: var(--wf-space-14);
+  }
+  .wf-pi-16 {
+    padding-inline: var(--wf-space-16);
+  }
+  .wf-pi-20 {
+    padding-inline: var(--wf-space-20);
+  }
+  .wf-pis-0 {
+    padding-inline-start: 0;
+  }
+  .wf-pis-1 {
+    padding-inline-start: var(--wf-space-1);
+  }
+  .wf-pis-2 {
+    padding-inline-start: var(--wf-space-2);
+  }
+  .wf-pis-3 {
+    padding-inline-start: var(--wf-space-3);
+  }
+  .wf-pis-4 {
+    padding-inline-start: var(--wf-space-4);
+  }
+  .wf-pis-5 {
+    padding-inline-start: var(--wf-space-5);
+  }
+  .wf-pis-6 {
+    padding-inline-start: var(--wf-space-6);
+  }
+  .wf-pis-7 {
+    padding-inline-start: var(--wf-space-7);
+  }
+  .wf-pis-8 {
+    padding-inline-start: var(--wf-space-8);
+  }
+  .wf-pis-10 {
+    padding-inline-start: var(--wf-space-10);
+  }
+  .wf-pis-12 {
+    padding-inline-start: var(--wf-space-12);
+  }
+  .wf-pis-14 {
+    padding-inline-start: var(--wf-space-14);
+  }
+  .wf-pis-16 {
+    padding-inline-start: var(--wf-space-16);
+  }
+  .wf-pis-20 {
+    padding-inline-start: var(--wf-space-20);
+  }
+  .wf-pie-0 {
+    padding-inline-end: 0;
+  }
+  .wf-pie-1 {
+    padding-inline-end: var(--wf-space-1);
+  }
+  .wf-pie-2 {
+    padding-inline-end: var(--wf-space-2);
+  }
+  .wf-pie-3 {
+    padding-inline-end: var(--wf-space-3);
+  }
+  .wf-pie-4 {
+    padding-inline-end: var(--wf-space-4);
+  }
+  .wf-pie-5 {
+    padding-inline-end: var(--wf-space-5);
+  }
+  .wf-pie-6 {
+    padding-inline-end: var(--wf-space-6);
+  }
+  .wf-pie-7 {
+    padding-inline-end: var(--wf-space-7);
+  }
+  .wf-pie-8 {
+    padding-inline-end: var(--wf-space-8);
+  }
+  .wf-pie-10 {
+    padding-inline-end: var(--wf-space-10);
+  }
+  .wf-pie-12 {
+    padding-inline-end: var(--wf-space-12);
+  }
+  .wf-pie-14 {
+    padding-inline-end: var(--wf-space-14);
+  }
+  .wf-pie-16 {
+    padding-inline-end: var(--wf-space-16);
+  }
+  .wf-pie-20 {
+    padding-inline-end: var(--wf-space-20);
+  }
+  .wf-pbl-0 {
+    padding-block: 0;
+  }
+  .wf-pbl-1 {
+    padding-block: var(--wf-space-1);
+  }
+  .wf-pbl-2 {
+    padding-block: var(--wf-space-2);
+  }
+  .wf-pbl-3 {
+    padding-block: var(--wf-space-3);
+  }
+  .wf-pbl-4 {
+    padding-block: var(--wf-space-4);
+  }
+  .wf-pbl-5 {
+    padding-block: var(--wf-space-5);
+  }
+  .wf-pbl-6 {
+    padding-block: var(--wf-space-6);
+  }
+  .wf-pbl-7 {
+    padding-block: var(--wf-space-7);
+  }
+  .wf-pbl-8 {
+    padding-block: var(--wf-space-8);
+  }
+  .wf-pbl-10 {
+    padding-block: var(--wf-space-10);
+  }
+  .wf-pbl-12 {
+    padding-block: var(--wf-space-12);
+  }
+  .wf-pbl-14 {
+    padding-block: var(--wf-space-14);
+  }
+  .wf-pbl-16 {
+    padding-block: var(--wf-space-16);
+  }
+  .wf-pbl-20 {
+    padding-block: var(--wf-space-20);
   }
 
   /* Gap */
@@ -4114,358 +4452,5 @@
     .wf-xl-w-1\/4 {
       width: 25%;
     }
-  }
-
-  /* Logical Properties (v2.0.0) - RTL-aware spacing utilities */
-  /* Margin Inline (horizontal in LTR, adapts for RTL) */
-  .wf-mi-0 {
-    margin-inline: 0;
-  }
-  .wf-mi-1 {
-    margin-inline: var(--wf-space-1);
-  }
-  .wf-mi-2 {
-    margin-inline: var(--wf-space-2);
-  }
-  .wf-mi-3 {
-    margin-inline: var(--wf-space-3);
-  }
-  .wf-mi-4 {
-    margin-inline: var(--wf-space-4);
-  }
-  .wf-mi-5 {
-    margin-inline: var(--wf-space-5);
-  }
-  .wf-mi-6 {
-    margin-inline: var(--wf-space-6);
-  }
-  .wf-mi-7 {
-    margin-inline: var(--wf-space-7);
-  }
-  .wf-mi-8 {
-    margin-inline: var(--wf-space-8);
-  }
-  .wf-mi-10 {
-    margin-inline: var(--wf-space-10);
-  }
-  .wf-mi-12 {
-    margin-inline: var(--wf-space-12);
-  }
-  .wf-mi-14 {
-    margin-inline: var(--wf-space-14);
-  }
-  .wf-mi-16 {
-    margin-inline: var(--wf-space-16);
-  }
-  .wf-mi-20 {
-    margin-inline: var(--wf-space-20);
-  }
-
-  /* Margin Block (vertical) */
-  .wf-mb-0 {
-    margin-block: 0;
-  }
-  .wf-mb-1 {
-    margin-block: var(--wf-space-1);
-  }
-  .wf-mb-2 {
-    margin-block: var(--wf-space-2);
-  }
-  .wf-mb-3 {
-    margin-block: var(--wf-space-3);
-  }
-  .wf-mb-4 {
-    margin-block: var(--wf-space-4);
-  }
-  .wf-mb-5 {
-    margin-block: var(--wf-space-5);
-  }
-  .wf-mb-6 {
-    margin-block: var(--wf-space-6);
-  }
-  .wf-mb-7 {
-    margin-block: var(--wf-space-7);
-  }
-  .wf-mb-8 {
-    margin-block: var(--wf-space-8);
-  }
-  .wf-mb-10 {
-    margin-block: var(--wf-space-10);
-  }
-  .wf-mb-12 {
-    margin-block: var(--wf-space-12);
-  }
-  .wf-mb-14 {
-    margin-block: var(--wf-space-14);
-  }
-  .wf-mb-16 {
-    margin-block: var(--wf-space-16);
-  }
-  .wf-mb-20 {
-    margin-block: var(--wf-space-20);
-  }
-
-  /* Margin Inline Start (left in LTR, right in RTL) */
-  .wf-mis-0 {
-    margin-inline-start: 0;
-  }
-  .wf-mis-1 {
-    margin-inline-start: var(--wf-space-1);
-  }
-  .wf-mis-2 {
-    margin-inline-start: var(--wf-space-2);
-  }
-  .wf-mis-3 {
-    margin-inline-start: var(--wf-space-3);
-  }
-  .wf-mis-4 {
-    margin-inline-start: var(--wf-space-4);
-  }
-  .wf-mis-5 {
-    margin-inline-start: var(--wf-space-5);
-  }
-  .wf-mis-6 {
-    margin-inline-start: var(--wf-space-6);
-  }
-  .wf-mis-7 {
-    margin-inline-start: var(--wf-space-7);
-  }
-  .wf-mis-8 {
-    margin-inline-start: var(--wf-space-8);
-  }
-  .wf-mis-10 {
-    margin-inline-start: var(--wf-space-10);
-  }
-  .wf-mis-12 {
-    margin-inline-start: var(--wf-space-12);
-  }
-  .wf-mis-14 {
-    margin-inline-start: var(--wf-space-14);
-  }
-  .wf-mis-16 {
-    margin-inline-start: var(--wf-space-16);
-  }
-  .wf-mis-20 {
-    margin-inline-start: var(--wf-space-20);
-  }
-
-  /* Margin Inline End (right in LTR, left in RTL) */
-  .wf-mie-0 {
-    margin-inline-end: 0;
-  }
-  .wf-mie-1 {
-    margin-inline-end: var(--wf-space-1);
-  }
-  .wf-mie-2 {
-    margin-inline-end: var(--wf-space-2);
-  }
-  .wf-mie-3 {
-    margin-inline-end: var(--wf-space-3);
-  }
-  .wf-mie-4 {
-    margin-inline-end: var(--wf-space-4);
-  }
-  .wf-mie-5 {
-    margin-inline-end: var(--wf-space-5);
-  }
-  .wf-mie-6 {
-    margin-inline-end: var(--wf-space-6);
-  }
-  .wf-mie-7 {
-    margin-inline-end: var(--wf-space-7);
-  }
-  .wf-mie-8 {
-    margin-inline-end: var(--wf-space-8);
-  }
-  .wf-mie-10 {
-    margin-inline-end: var(--wf-space-10);
-  }
-  .wf-mie-12 {
-    margin-inline-end: var(--wf-space-12);
-  }
-  .wf-mie-14 {
-    margin-inline-end: var(--wf-space-14);
-  }
-  .wf-mie-16 {
-    margin-inline-end: var(--wf-space-16);
-  }
-  .wf-mie-20 {
-    margin-inline-end: var(--wf-space-20);
-  }
-
-  /* Padding Inline (horizontal in LTR, adapts for RTL) */
-  .wf-pi-0 {
-    padding-inline: 0;
-  }
-  .wf-pi-1 {
-    padding-inline: var(--wf-space-1);
-  }
-  .wf-pi-2 {
-    padding-inline: var(--wf-space-2);
-  }
-  .wf-pi-3 {
-    padding-inline: var(--wf-space-3);
-  }
-  .wf-pi-4 {
-    padding-inline: var(--wf-space-4);
-  }
-  .wf-pi-5 {
-    padding-inline: var(--wf-space-5);
-  }
-  .wf-pi-6 {
-    padding-inline: var(--wf-space-6);
-  }
-  .wf-pi-7 {
-    padding-inline: var(--wf-space-7);
-  }
-  .wf-pi-8 {
-    padding-inline: var(--wf-space-8);
-  }
-  .wf-pi-10 {
-    padding-inline: var(--wf-space-10);
-  }
-  .wf-pi-12 {
-    padding-inline: var(--wf-space-12);
-  }
-  .wf-pi-14 {
-    padding-inline: var(--wf-space-14);
-  }
-  .wf-pi-16 {
-    padding-inline: var(--wf-space-16);
-  }
-  .wf-pi-20 {
-    padding-inline: var(--wf-space-20);
-  }
-
-  /* Padding Block (vertical) */
-  .wf-pb-0 {
-    padding-block: 0;
-  }
-  .wf-pb-1 {
-    padding-block: var(--wf-space-1);
-  }
-  .wf-pb-2 {
-    padding-block: var(--wf-space-2);
-  }
-  .wf-pb-3 {
-    padding-block: var(--wf-space-3);
-  }
-  .wf-pb-4 {
-    padding-block: var(--wf-space-4);
-  }
-  .wf-pb-5 {
-    padding-block: var(--wf-space-5);
-  }
-  .wf-pb-6 {
-    padding-block: var(--wf-space-6);
-  }
-  .wf-pb-7 {
-    padding-block: var(--wf-space-7);
-  }
-  .wf-pb-8 {
-    padding-block: var(--wf-space-8);
-  }
-  .wf-pb-10 {
-    padding-block: var(--wf-space-10);
-  }
-  .wf-pb-12 {
-    padding-block: var(--wf-space-12);
-  }
-  .wf-pb-14 {
-    padding-block: var(--wf-space-14);
-  }
-  .wf-pb-16 {
-    padding-block: var(--wf-space-16);
-  }
-  .wf-pb-20 {
-    padding-block: var(--wf-space-20);
-  }
-
-  /* Padding Inline Start (left in LTR, right in RTL) */
-  .wf-pis-0 {
-    padding-inline-start: 0;
-  }
-  .wf-pis-1 {
-    padding-inline-start: var(--wf-space-1);
-  }
-  .wf-pis-2 {
-    padding-inline-start: var(--wf-space-2);
-  }
-  .wf-pis-3 {
-    padding-inline-start: var(--wf-space-3);
-  }
-  .wf-pis-4 {
-    padding-inline-start: var(--wf-space-4);
-  }
-  .wf-pis-5 {
-    padding-inline-start: var(--wf-space-5);
-  }
-  .wf-pis-6 {
-    padding-inline-start: var(--wf-space-6);
-  }
-  .wf-pis-7 {
-    padding-inline-start: var(--wf-space-7);
-  }
-  .wf-pis-8 {
-    padding-inline-start: var(--wf-space-8);
-  }
-  .wf-pis-10 {
-    padding-inline-start: var(--wf-space-10);
-  }
-  .wf-pis-12 {
-    padding-inline-start: var(--wf-space-12);
-  }
-  .wf-pis-14 {
-    padding-inline-start: var(--wf-space-14);
-  }
-  .wf-pis-16 {
-    padding-inline-start: var(--wf-space-16);
-  }
-  .wf-pis-20 {
-    padding-inline-start: var(--wf-space-20);
-  }
-
-  /* Padding Inline End (right in LTR, left in RTL) */
-  .wf-pie-0 {
-    padding-inline-end: 0;
-  }
-  .wf-pie-1 {
-    padding-inline-end: var(--wf-space-1);
-  }
-  .wf-pie-2 {
-    padding-inline-end: var(--wf-space-2);
-  }
-  .wf-pie-3 {
-    padding-inline-end: var(--wf-space-3);
-  }
-  .wf-pie-4 {
-    padding-inline-end: var(--wf-space-4);
-  }
-  .wf-pie-5 {
-    padding-inline-end: var(--wf-space-5);
-  }
-  .wf-pie-6 {
-    padding-inline-end: var(--wf-space-6);
-  }
-  .wf-pie-7 {
-    padding-inline-end: var(--wf-space-7);
-  }
-  .wf-pie-8 {
-    padding-inline-end: var(--wf-space-8);
-  }
-  .wf-pie-10 {
-    padding-inline-end: var(--wf-space-10);
-  }
-  .wf-pie-12 {
-    padding-inline-end: var(--wf-space-12);
-  }
-  .wf-pie-14 {
-    padding-inline-end: var(--wf-space-14);
-  }
-  .wf-pie-16 {
-    padding-inline-end: var(--wf-space-16);
-  }
-  .wf-pie-20 {
-    padding-inline-end: var(--wf-space-20);
   }
 }

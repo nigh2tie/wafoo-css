@@ -5,9 +5,16 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
   release:
     name: Release
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write # to be able to publish a GitHub release
@@ -29,13 +36,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
-
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
         run: npm audit signatures
 
+      # dist/ は npm publish 前の prepack で、semantic-release が書き込んだ version を使ってビルドされる
+      # semantic-release は devDependencies に入れず、ここでバージョンを固定する
+      # （同梱の npm 由来の脆弱性が開発環境の npm audit に出るのと、Node.js 26.13 以上が必要なため）
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+        run: npx --yes semantic-release@26.0.2

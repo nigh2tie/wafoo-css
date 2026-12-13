@@ -1,23 +1,11 @@
 {
   "compilerOptions": {
-    "target": "esnext",
+    "target": "es2022",
     "module": "esnext",
+    "moduleResolution": "bundler",
     "strict": true,
-    "jsx": "preserve",
-    "moduleResolution": "node",
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
-    "useDefineForClassFields": true,
-    "sourceMap": true,
-    "baseUrl": ".",
-    "types": ["webpack-env"],
-    "paths": {
-      "@/*": ["./*"]
-    },
-    "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
+    "noEmit": true,
+    "skipLibCheck": false
   },
-  "include": ["*.ts", "*.d.ts", "*.tsx", "*.vue"],
-  "exclude": ["node_modules"]
+  "include": ["index.d.ts"]
 }
