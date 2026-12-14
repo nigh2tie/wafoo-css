@@ -844,7 +844,7 @@ hamburger.addEventListener('click', () =&gt; {
           <h2>CSS変数リファレンス</h2>
           <div class="wf-card">
             <p style="margin: 0 0 16px 0">
-              全87個のCSS変数の詳細なリファレンスは、専用ページをご覧ください。
+              全93個のCSS変数の詳細なリファレンスは、専用ページをご覧ください。
             </p>
             <a href="./css-variables.html" class="wf-btn wf-btn-primary">
               CSS変数リファレンスを見る
@@ -1340,6 +1340,14 @@ hamburger.addEventListener('click', () =&gt; {
               <code>.wf-spinner</code>
               ) - ローディングスピナー
             </li>
+            <li>
+              <strong>伝統文様</strong>
+              (
+              <code>.wf-pattern</code>
+              ,
+              <code>.wf-pattern-*</code>
+              ) - 背景・帯・区切りの文様
+            </li>
           </ol>
         </section>
 
@@ -1709,6 +1717,79 @@ document.querySelectorAll('#half-rating .wf-rating__star').forEach(star =&gt; {
             <code>examples/rating.html</code>
             を参照してください。
           </p>
+
+          <h3>伝統文様</h3>
+          <p>
+            色はテーマのアクセント色で、ダークモードにも追従します。
+            <code>.wf-pattern</code>
+            の文様はテーマごとに決まっていて、テーマを切り替えると変わります。
+            <code>.wf-header</code>
+            に付けると、墨色の地に生成り色の文様が入ります。
+          </p>
+          <div class="table-wrapper">
+            <table class="wf-table wf-table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">クラス名</th>
+                  <th scope="col">用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>wf-pattern</code></td>
+                  <td>テーマの文様を背景に敷く</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-seigaiha</code></td>
+                  <td>青海波</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-asanoha</code></td>
+                  <td>麻の葉</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-kikko</code></td>
+                  <td>亀甲</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-kagome</code></td>
+                  <td>籠目</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-shippo</code></td>
+                  <td>七宝</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-yagasuri</code></td>
+                  <td>矢絣</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-ichimatsu</code></td>
+                  <td>市松</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-uroko</code></td>
+                  <td>鱗</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-sm</code></td>
+                  <td>文様を小さく（0.6 倍）</td>
+                </tr>
+                <tr>
+                  <td><code>wf-pattern-lg</code></td>
+                  <td>文様を大きく（1.6 倍）</td>
+                </tr>
+                <tr>
+                  <td><code>wf-card-obi</code></td>
+                  <td>上端に文様の帯が入るカード</td>
+                </tr>
+                <tr>
+                  <td><code>wf-divider--pattern</code></td>
+                  <td>文様の区切り帯</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <!-- テーマ -->

@@ -55,7 +55,7 @@ import 'wafoo-css/dist/wafoo-core.css';
 
 #### Extras (Optional Add-ons)
 Includes interactive components (Modals, Tabs, Carousel, etc.).
-~11KB gzipped.
+~13KB gzipped.
 
 ```javascript
 import 'wafoo-css/extras';
@@ -194,9 +194,10 @@ npm run build
   10種類のテーマ（桜、紅梅、萌黄、菊、氷、柳、紅葉、藤、鶯、雪）で全コンポーネントが正しく色継承
 - **テーマ対応グラデーション** - 各テーマに最適化された配色
 - **和風コンポーネント** - 判子（ハンコ）、暖簾ヘッダー、和紙風カード
+- **伝統文様** - 青海波・麻の葉・亀甲・籠目・七宝・矢絣・市松・鱗の8種。背景（`.wf-pattern-*`）、帯のカード、区切り帯、ヘッダーに使え、`.wf-pattern` ならテーマごとの文様に切り替わる
 - **漢数字サポート** - 壱・弐・参・肆などの表示
 - **拡張されたデザイントークン** - 行間、シャドウ、アニメーション時間、イージング関数を体系化
-- **軽量** - gzip圧縮後 Core ~13KB、Extras ~11KB（Full ~23KB）
+- **軽量** - gzip圧縮後 Core ~13KB、Extras ~13KB（Full ~25KB）
 - **自動初期化** - `data-wf-*`属性による宣言的なコンポーネント制御
 
 ## クイックリファレンス
@@ -207,7 +208,7 @@ wafoo-cssの詳細なリファレンスドキュメントを用意していま�
 
 - **[完全リファレンス (guides/reference.md)](./guides/reference.md)** - GitHub上で閲覧できるMarkdown形式の完全なリファレンス
 - **[コンポーネントリファレンス (docs/reference.html)](https://nigh2tie.github.io/wafoo-css/reference.html)** - ブラウザで見やすいHTML形式のコンポーネントリファレンス
-- **[CSS変数リファレンス (docs/css-variables.html)](https://nigh2tie.github.io/wafoo-css/css-variables.html)** - 全87個のCSS変数を視覚的なプレビュー付きで確認
+- **[CSS変数リファレンス (docs/css-variables.html)](https://nigh2tie.github.io/wafoo-css/css-variables.html)** - 全93個のCSS変数を視覚的なプレビュー付きで確認
 - **[配色チェック (docs/color-check.html)](https://nigh2tie.github.io/wafoo-css/color-check.html)** - 全コンポーネントをテーマ × ライト／ダークで表示し、コントラスト比をその場で検証
 
 ### 開発者向けドキュメント

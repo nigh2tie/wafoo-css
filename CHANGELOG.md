@@ -7,6 +7,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- 伝統文様（青海波・麻の葉・亀甲・籠目・七宝・矢絣・市松・鱗）の背景 `.wf-pattern-*` を追加。色はテーマのアクセント色でダークモードにも追従し、`--wf-pattern-color` / `--wf-pattern-opacity` / `--wf-pattern-scale` / `--wf-pattern-position` と `.wf-pattern-sm` / `.wf-pattern-lg` で調整できる
+- `.wf-pattern` を追加。テーマごとに決めた文様（桜は七宝、紅葉は鱗など）が入り、テーマを切り替えると文様も変わる。テーマの文様は `--wf-theme-pattern-*` で上書きできる
+- 文様を使う部品として、上端に文様の帯が入るカード `.wf-card-obi` と、文様の区切り帯 `.wf-divider--pattern` を追加。`.wf-header` に `.wf-pattern` を足すと、墨色の地に生成り色の文様が入る
+- 文様の上の本文・補助テキストと、文様入りのヘッダーの文字のコントラストを `npm run check:contrast` で検証するようにした
+- ドキュメント（トップページの見本、reference.html、css-variables.html、guides/）に伝統文様を追加。あわせて CSS 変数の個数の表記を実数（93個）に直し、guides/reference.md の全コンポーネント一覧の重複した番号を通し番号に直した
+
+### Changed
+
+- 伝統文様の追加に合わせ、`dist/wafoo.min.css` のサイズ上限を 25KB から 30KB に引き上げた
+
+## [2.0.1] - 2026-12-14
+
 ### Fixed
 
 - `.wf-mb-*` / `.wf-pb-*` が、v1.1.0 で追加した論理プロパティの同名クラス（margin-block / padding-block）に上書きされ、下だけでなく上にも余白が付いていた問題を修正（ドキュメントどおり margin-bottom / padding-bottom に戻した）

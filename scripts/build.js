@@ -71,7 +71,8 @@ const COMPONENTS = [
   { name: "file" },
   { name: "snackbar" },
   { name: "data-table" },
-  { name: "autocomplete" }
+  { name: "autocomplete" },
+  { name: "pattern" }
 ];
 
 const componentPath = c => `src/components/${c.name}.css`;
@@ -170,6 +171,7 @@ function main() {
 
   run("node", ["scripts/check-contrast.js"]);
   run("node", ["scripts/generate-utilities.js"]);
+  run("node", ["scripts/generate-patterns.js"]);
   execFileSync("node", ["scripts/generate-tokens-json.js"], { cwd: ROOT, stdio: "ignore" });
 
   buildCss();

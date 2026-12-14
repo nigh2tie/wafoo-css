@@ -509,6 +509,54 @@ WFUI.snackbar.show({
 });
 ```
 
+### 伝統文様
+
+要素に `.wf-pattern` を付けると、テーマごとに決めた文様が背景に入ります。テーマを切り替えると文様も変わります。文様を指定するときは `.wf-pattern-{名前}` を使います。色はテーマのアクセント色で、ダークモードにも追従します。
+
+#### 基本的な使用例
+
+```html
+<!-- テーマの文様 -->
+<section class="wf-pattern">…</section>
+
+<!-- 文様を指定する -->
+<section class="wf-pattern-seigaiha">…</section>
+
+<!-- 大きさを変える -->
+<div class="wf-card wf-pattern-asanoha wf-pattern-lg">…</div>
+
+<!-- 色と濃さを変える -->
+<div class="wf-pattern-shippo" style="--wf-pattern-color: var(--wf-success-text); --wf-pattern-opacity: 0.1">…</div>
+```
+
+#### 部品に組み込む
+
+```html
+<!-- 上端に文様の帯が入るカード。.wf-pattern-{名前} を足すと帯の文様を変えられる -->
+<div class="wf-card wf-card-obi">…</div>
+
+<!-- 文様の区切り帯 -->
+<hr class="wf-divider wf-divider--pattern" />
+
+<!-- 墨色のヘッダーに生成り色の文様 -->
+<header class="wf-header wf-pattern">…</header>
+```
+
+| クラス名 | 用途 | 使用例 |
+|---------|------|--------|
+| `wf-pattern` | テーマの文様を背景に敷く | `<section class="wf-pattern">` |
+| `wf-pattern-{名前}` | 文様を指定して背景に敷く | `<section class="wf-pattern-asanoha">` |
+| `wf-pattern-sm` / `wf-pattern-lg` | 文様の大きさ（0.6 倍 / 1.6 倍） | `<div class="wf-pattern wf-pattern-lg">` |
+| `wf-card-obi` | 上端に文様の帯が入るカード | `<div class="wf-card wf-card-obi">` |
+| `wf-divider--pattern` | 文様の区切り帯 | `<hr class="wf-divider wf-divider--pattern" />` |
+
+- 文様の名前は `seigaiha`（青海波）、`asanoha`（麻の葉）、`kikko`（亀甲）、`kagome`（籠目）、`shippo`（七宝）、`yagasuri`（矢絣）、`ichimatsu`（市松）、`uroko`（鱗）です
+- テーマの文様は、標準が青海波、桜が七宝、紅梅が矢絣、萌黄が麻の葉、菊が亀甲、氷が市松、柳が青海波、紅葉が鱗、藤が矢絣、鶯が籠目、雪が麻の葉です。変えるときは `--wf-theme-pattern-image` / `-width` / `-height` / `-density` の4つを、`var(--wf-pattern-{名前}-image)` などで上書きします
+- 色・濃さ・大きさを変える変数は「CSS変数リファレンス」の「コンポーネント固有」を参照してください
+- 既定の濃さでは、文様の上の本文・補助テキストも WCAG AA（4.5:1）を満たします。濃さを上げるときは文字の少ない場所で使ってください
+- 文様は要素の `::before` に敷くため、`::before` を使う部品（`.wf-card-washi`、`.wf-btn-gradient` など）とは併用できません
+- ハイコントラストモード（forced-colors）では表示しません
+
 ---
 
 ## CSS変数リファレンス
@@ -710,6 +758,16 @@ WFUI.snackbar.show({
 --wf-stamp-color: #c41e3a;
 --wf-stamp-size: 64px;
 --wf-stamp-border: 3px;
+
+/* 伝統文様（:root では定義せず、文様を付けた要素や親要素で指定する。値は既定値。obi は帯のカード、divider-pattern は区切り帯） */
+--wf-pattern-color: var(--wf-color-accent);
+--wf-pattern-opacity: 0.2;
+--wf-pattern-scale: 1;
+--wf-pattern-position: 0 0;
+--wf-obi-height: 0.875rem;
+--wf-obi-opacity: 0.7;
+--wf-divider-pattern-height: 1.25rem;
+--wf-divider-pattern-opacity: 0.7;
 ```
 
 ---
@@ -903,33 +961,34 @@ wafoo-cssは、Tailwind CSSの命名規則を採用していますが、`wf-` �
 
 ### ボタン・インタラクション
 
-22. **ボタン** (`.wf-btn`) - ボタン各種
-23. **ボタングループ** (`.wf-btn-group`) - ボタンのグループ化
-24. **バッジ** (`.wf-badge`) - バッジ・ラベル
+23. **ボタン** (`.wf-btn`) - ボタン各種
+24. **ボタングループ** (`.wf-btn-group`) - ボタンのグループ化
+25. **バッジ** (`.wf-badge`) - バッジ・ラベル
 
 ### フィードバック
 
-25. **アラート** (`.wf-alert`) - アラートメッセージ
-26. **トースト** (`.wf-toast`) - トースト通知
-27. **スナックバー** (`.wf-snackbar`) - スタック管理通知
-28. **モーダル** (`.wf-modal`) - モーダルダイアログ
-29. **オフキャンバス** (`.wf-offcanvas`) - サイドパネル
-30. **ツールチップ** (`.wf-tooltip`) - ツールチップ
-31. **ポップオーバー** (`.wf-popover`) - ポップオーバー
+26. **アラート** (`.wf-alert`) - アラートメッセージ
+27. **トースト** (`.wf-toast`) - トースト通知
+28. **スナックバー** (`.wf-snackbar`) - スタック管理通知
+29. **モーダル** (`.wf-modal`) - モーダルダイアログ
+30. **オフキャンバス** (`.wf-offcanvas`) - サイドパネル
+31. **ツールチップ** (`.wf-tooltip`) - ツールチップ
+32. **ポップオーバー** (`.wf-popover`) - ポップオーバー
 
 ### データ表示
 
-32. **テーブル** (`.wf-table`) - データテーブル
-33. **データテーブル** (`.wf-data-table`) - ソート・フィルタ機能付きテーブル
-34. **リスト** (`.wf-list`) - リスト表示
-35. **スケジュール** (`.wf-schedule`) - スケジュール表示
-36. **カレンダー** (`.wf-calendar`) - カレンダー表示
+33. **テーブル** (`.wf-table`) - データテーブル
+34. **データテーブル** (`.wf-data-table`) - ソート・フィルタ機能付きテーブル
+35. **リスト** (`.wf-list`) - リスト表示
+36. **スケジュール** (`.wf-schedule`) - スケジュール表示
+37. **カレンダー** (`.wf-calendar`) - カレンダー表示
 
 ### その他
 
-37. **ドロップダウン** (`.wf-dropdown`) - ドロップダウンメニュー
-38. **ディバイダー** (`.wf-divider`) - 区切り線
-37. **スピナー** (`.wf-spinner`) - ローディングスピナー
+38. **ドロップダウン** (`.wf-dropdown`) - ドロップダウンメニュー
+39. **ディバイダー** (`.wf-divider`) - 区切り線
+40. **スピナー** (`.wf-spinner`) - ローディングスピナー
+41. **伝統文様** (`.wf-pattern`, `.wf-pattern-*`) - 背景・帯・区切りの文様
 
 ---
 

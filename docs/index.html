@@ -283,7 +283,7 @@
     </div>
 
     <!-- 暖簾ヘッダー -->
-    <header class="wf-header-noren">
+    <header class="wf-header-noren wf-pattern">
       <div class="wf-container" style="padding: 0">
         <h1>wafoo-css</h1>
         <p style="margin: 8px 0 0; opacity: 0.9; letter-spacing: 0.15em">
@@ -303,6 +303,7 @@
               <li>Noto Serif JP（明朝体）</li>
               <li>和紙のテクスチャー</li>
               <li>伝統色パレット</li>
+              <li>伝統文様</li>
               <li>四隅の飾り枠</li>
             </ul>
           </div>
@@ -490,6 +491,139 @@
         </div>
       </section>
 
+      <!-- 伝統文様 -->
+      <section aria-label="伝統文様">
+        <h2>伝統文様（8種）</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+          "
+        >
+          <div
+            class="wf-pattern-seigaiha"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            青海波
+            <br />
+            <small style="font-size: 0.75rem">せいがいは</small>
+          </div>
+          <div
+            class="wf-pattern-asanoha"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            麻の葉
+            <br />
+            <small style="font-size: 0.75rem">あさのは</small>
+          </div>
+          <div
+            class="wf-pattern-kikko"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            亀甲
+            <br />
+            <small style="font-size: 0.75rem">きっこう</small>
+          </div>
+          <div
+            class="wf-pattern-kagome"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            籠目
+            <br />
+            <small style="font-size: 0.75rem">かごめ</small>
+          </div>
+          <div
+            class="wf-pattern-shippo"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            七宝
+            <br />
+            <small style="font-size: 0.75rem">しっぽう</small>
+          </div>
+          <div
+            class="wf-pattern-yagasuri"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            矢絣
+            <br />
+            <small style="font-size: 0.75rem">やがすり</small>
+          </div>
+          <div
+            class="wf-pattern-ichimatsu"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            市松
+            <br />
+            <small style="font-size: 0.75rem">いちまつ</small>
+          </div>
+          <div
+            class="wf-pattern-uroko"
+            style="
+              padding: 32px;
+              text-align: center;
+              font-weight: 700;
+              border-radius: 8px;
+              border: 1px solid var(--wf-color-border);
+              background: var(--wf-surface-base);
+            "
+          >
+            鱗
+            <br />
+            <small style="font-size: 0.75rem">うろこ</small>
+          </div>
+        </div>
+      </section>
+
       <!-- ボタン -->
       <section aria-label="ボタン">
         <h2>ボタン</h2>
@@ -608,6 +742,10 @@
           <div class="wf-card-washi">
             <h3 style="margin-top: 0">和紙風カード</h3>
             <p>四隅にテーマ色の飾り枠があります。和紙のような質感を表現しています。</p>
+          </div>
+          <div class="wf-card wf-card-obi">
+            <h3 style="margin-top: 0">帯のカード</h3>
+            <p>上端に文様の帯が入ります。文様はテーマに合わせて変わります。</p>
           </div>
         </div>
       </section>
@@ -1395,6 +1533,7 @@ const total = products.reduce((sum, item) =&gt; sum + item.price, 0);
               <p>中</p>
               <div class="wf-divider wf-divider--text">または</div>
               <p>下</p>
+              <hr class="wf-divider wf-divider--pattern" />
               <div style="display: flex; align-items: center">
                 <span>項目A</span>
                 <div class="wf-divider wf-divider--vertical"></div>
@@ -1638,7 +1777,7 @@ const total = products.reduce((sum, item) =&gt; sum + item.price, 0);
               </a>
             </h3>
             <p style="color: var(--wf-color-muted); margin-bottom: 12px">
-              全87個のデザイントークンを視覚的に確認できます
+              全93個のデザイントークンを視覚的に確認できます
             </p>
             <ul style="margin: 8px 0 0 0; padding-left: 20px; line-height: 1.8">
               <li>カラーパレット（伝統色、アクセント、ステータス）</li>

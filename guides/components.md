@@ -193,6 +193,11 @@ This document provides a detailed reference for AI agents to understand and gene
 - **Classes**: `.wf-divider`, `.wf-divider-vertical`
 - **Usage**: Visual separators.
 
+### Pattern (`src/components/pattern.css`)
+- **Classes**: `.wf-pattern`, `.wf-pattern-seigaiha`, `.wf-pattern-asanoha`, `.wf-pattern-kikko`, `.wf-pattern-kagome`, `.wf-pattern-shippo`, `.wf-pattern-yagasuri`, `.wf-pattern-ichimatsu`, `.wf-pattern-uroko`, `.wf-pattern-sm`, `.wf-pattern-lg`, `.wf-card-obi`, `.wf-divider--pattern`
+- **Variables**: `--wf-pattern-color`, `--wf-pattern-opacity`, `--wf-pattern-scale`, `--wf-pattern-position`, `--wf-theme-pattern-*`, `--wf-obi-height`, `--wf-obi-opacity`, `--wf-divider-pattern-height`, `--wf-divider-pattern-opacity`
+- **Usage**: 伝統文様の背景・帯・区切り。`.wf-pattern` はテーマごとの文様（テーマを切り替えると変わる）。要素の `::before` に敷くため、`::before` を使う部品（`.wf-card-washi`、`.wf-btn-gradient` など）とは併用しない。生成元は `scripts/generate-patterns.js`
+
 ### Carousel (`src/components/carousel.css`)
 - **Classes**: `.wf-carousel`, `.wf-carousel__item`
 - **Usage**: Image sliders.

@@ -11,6 +11,7 @@
 
 const { loadSources, getTokens } = require("./lib/tokens");
 const { parseColor, composite, contrast } = require("./lib/color");
+const { DEFAULT_OPACITY: PATTERN_OPACITY } = require("./generate-patterns");
 
 const TEXT = 4.5;
 const UI = 3;
@@ -19,7 +20,10 @@ const PAGE = ["color-bg", "surface-base", "surface-subtle", "surface-muted"];
 const TINTS = ["color-accent-subtle", "color-accent-muted"];
 const STATUS = ["success", "warning", "danger", "info", "secondary"];
 
-/** [前景, 背景（配列なら下から順に重ねる）, 基準, 用途] */
+/**
+ * [前景, 背景（配列なら下から順に重ねる）, 基準, 用途]
+ * 背景のトークン名に "@0.2" のように不透明度を付けると、その濃さで重ねる
+ */
 const PAIRS = [];
 const add = (fg, bgs, min, usage) => {
   for (const bg of bgs) PAIRS.push([fg, bg, min, usage]);
@@ -28,6 +32,12 @@ const add = (fg, bgs, min, usage) => {
 // 本文・補助テキスト
 add("color-text", [...PAGE, ...TINTS], TEXT, "本文");
 add("color-muted", PAGE, TEXT, "補助テキスト");
+// 伝統文様（.wf-pattern / .wf-pattern-*）の上の文字。文様の線・面が重なったいちばん濃いところで検証する
+for (const page of PAGE.slice(0, 3)) {
+  const patterned = [page, `color-accent@${PATTERN_OPACITY}`];
+  add("color-text", [patterned], TEXT, "文様の上の本文");
+  add("color-muted", [patterned], TEXT, "文様の上の補助テキスト");
+}
 // アクセント文字（タブ・一覧のアクティブ、見出し、フローティングラベル等）
 add("color-accent", [...PAGE, ...TINTS], TEXT, "アクセント文字");
 add("link-color", PAGE.slice(0, 3), TEXT, "リンク");
@@ -54,6 +64,7 @@ for (const s of STATUS) {
 add("color-text", [["color-bg", "warning-veil"]], TEXT, "mark 要素");
 // 固定配色の部品
 add("header-fg", ["header-bg"], TEXT, "ヘッダー");
+add("header-fg", [["header-bg", `header-fg@${PATTERN_OPACITY}`]], TEXT, "文様入りのヘッダー");
 add("surface-base", ["color-text"], TEXT, "ツールチップ");
 // UI 部品・図形
 add("focus", PAGE.slice(0, 2), UI, "フォーカスリング");
@@ -78,11 +89,14 @@ for (const s of ["success", "warning", "danger"]) {
 function resolveBg(tokens, bg) {
   const layers = Array.isArray(bg) ? bg : [bg];
   let color = null;
-  for (const name of layers) {
-    const value = tokens[name];
-    if (value === undefined) throw new Error(`未定義のトークン --wf-${name}`);
-    const c = parseColor(value);
-    color = color ? composite(value, color) : c[3] < 1 ? composite(value, [255, 255, 255, 1]) : c;
+  for (const layer of layers) {
+    const [name, opacity] = layer.split("@");
+    const raw = tokens[name];
+    if (raw === undefined) throw new Error(`未定義のトークン --wf-${name}`);
+    const c = parseColor(raw);
+    const alpha = opacity === undefined ? c[3] : c[3] * Number(opacity);
+    const value = opacity === undefined ? raw : `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha})`;
+    color = color ? composite(value, color) : alpha < 1 ? composite(value, [255, 255, 255, 1]) : c;
   }
   return color;
 }
